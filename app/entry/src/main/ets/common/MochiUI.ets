@@ -29,7 +29,7 @@ export class MochiRadius {
 export class MochiSpring {
   /** 临界阻尼，不回弹 */
   static smooth(): ICurve {
-    return curves.springMotion(0.5, 1.0);
+    return curves.springMotion(0.32, 0.88);
   }
 
   /** 一点点回弹 */
@@ -39,12 +39,12 @@ export class MochiSpring {
 
   /** 利落、带一点回弹，控件默认用它 */
   static snappy(): ICurve {
-    return curves.springMotion(0.5, 0.85);
+    return curves.springMotion(0.24, 0.80);
   }
 
   /** 明显回弹 */
   static bouncy(): ICurve {
-    return curves.springMotion(0.5, 0.7);
+    return curves.springMotion(0.29, 0.70);
   }
 
   /** 跟手拖动松手后的归位（mochi 的 MochiFollowSpring：response 0.36 / 阻尼 0.68） */

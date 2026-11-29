@@ -1,111 +1,74 @@
 import { PathShape } from '@kit.ArkUI';
+import { cleanCornerRadiusFor } from './MochiTokens';
 
 /**
- * G2 连续曲率圆角。
+ * mochi 圆角。
  *
- * ArkUI 的 borderRadius 只能画四分之一圆，这里用超椭圆角（|x|^n + |y|^n = 1，n = 4）
- * 采样成路径：曲线在直边端点处曲率趋近 0，和直边拼接时曲率连续，也就是 mochi 用的 G2。
- * 半径超过短边一半时自动退化成胶囊。
- *
- * 路径命令单位是 px，所以调用方要先把 vp 换成 px。
+ * 关键决策（来自 Android 侧 neriRoundedShape 的实现注释）：
+ * - **普通圆角**（borderRadius）用于绝大多数 UI：卡片、按钮、菜单、对话框、列表项。
+ *   原因是连续圆角的自定义路径在列表滚动时会触发每帧的软件路径遮罩上传，导致掉帧。
+ * - **连续圆角**（本文件的 mochiRectCommands）只用于封面这类静态元素。
  */
 
-const CORNER_STEPS: number = 10;
-const EXPONENT: number = 4;
+/* ───────────────── 连续圆角（仅封面用） ───────────────── */
 
-function px(value: number): number {
-  return vp2px(value);
-}
+// corner tile 长度 = 半径 × 该系数；1.0 会退化成圆弧
+const CONTINUOUS_CORNER_EXTENSION: number = 1.1;
+// 三次贝塞尔控制点比率，决定“苹果式”的连续曲率
+const CONTINUOUS_CORNER_CONTROL: number = 0.643;
 
 function nf(v: number): string {
-  // 路径里不保留过多小数，减少字符串长度
   return (Math.round(v * 100) / 100).toString();
 }
 
-function cornerPoints(cx: number, cy: number, r: number, quadrant: number): number[][] {
-  const out: number[][] = [];
-  const n = EXPONENT;
-  for (let i = 0; i <= CORNER_STEPS; i++) {
-    const t = (Math.PI / 2) * (i / CORNER_STEPS);
-    // |cos|^(2/n) / |sin|^(2/n)，n=4 时两端曲率为 0
-    const c = Math.pow(Math.cos(t), 2 / n);
-    const s = Math.pow(Math.sin(t), 2 / n);
-    let dx = 0;
-    let dy = 0;
-    if (quadrant === 0) {
-      // 左上：(-r,0) → (0,-r)
-      dx = -r * c;
-      dy = -r * s;
-    } else if (quadrant === 1) {
-      // 右上：(0,-r) → (r,0)
-      dx = r * s;
-      dy = -r * c;
-    } else if (quadrant === 2) {
-      // 右下：(r,0) → (0,r)
-      dx = r * c;
-      dy = r * s;
-    } else {
-      // 左下：(0,r) → (-r,0)
-      dx = -r * s;
-      dy = r * c;
-    }
-    out.push([cx + dx, cy + dy]);
-  }
-  return out;
-}
-
-/** 生成一个连续曲率圆角矩形的 SVG 路径命令（px） */
+/**
+ * 生成连续曲率圆角矩形的路径命令（单位 px）。
+ * 算法与 Android 侧 miuix-squircle 一致：直边 + 每角一段三次贝塞尔。
+ */
 export function mochiRectCommands(widthPx: number, heightPx: number, radiusPx: number): string {
-  const w = Math.max(1, widthPx);
-  const h = Math.max(1, heightPx);
-  const r = Math.max(0, Math.min(radiusPx, Math.min(w, h) / 2));
-  if (r < 0.5) {
+  const w = Math.max(0, widthPx);
+  const h = Math.max(0, heightPx);
+  if (w <= 0 || h <= 0) {
+    return '';
+  }
+  const halfMin = Math.min(w, h) * 0.5;
+  const ext = Math.min(Math.max(CONTINUOUS_CORNER_EXTENSION, 1), 2);
+  const handle = 1 - CONTINUOUS_CORNER_CONTROL;
+  const tile = (r: number): number => Math.min(Math.max(0, r * ext), halfMin);
+
+  const t = tile(radiusPx);
+  if (t <= 0) {
     return `M0 0 L${nf(w)} 0 L${nf(w)} ${nf(h)} L0 ${nf(h)} Z`;
   }
 
   const parts: string[] = [];
-  parts.push(`M${nf(r)} 0`);
-  parts.push(`L${nf(w - r)} 0`);
-
-  // 右上
-  const tr = cornerPoints(w - r, r, r, 1);
-  for (let i = 0; i < tr.length; i++) {
-    parts.push(`L${nf(tr[i][0])} ${nf(tr[i][1])}`);
-  }
-  parts.push(`L${nf(w)} ${nf(h - r)}`);
-
-  // 右下
-  const br = cornerPoints(w - r, h - r, r, 2);
-  for (let i = 0; i < br.length; i++) {
-    parts.push(`L${nf(br[i][0])} ${nf(br[i][1])}`);
-  }
-  parts.push(`L${nf(r)} ${nf(h)}`);
-
-  // 左下
-  const bl = cornerPoints(r, h - r, r, 3);
-  for (let i = 0; i < bl.length; i++) {
-    parts.push(`L${nf(bl[i][0])} ${nf(bl[i][1])}`);
-  }
-  parts.push(`L0 ${nf(r)}`);
-
-  // 左上
-  const tl = cornerPoints(r, r, r, 0);
-  for (let i = 0; i < tl.length; i++) {
-    parts.push(`L${nf(tl[i][0])} ${nf(tl[i][1])}`);
-  }
+  parts.push(`M${nf(t)} 0`);
+  parts.push(`L${nf(w - t)} 0`);
+  parts.push(`C${nf(w - t * handle)} 0 ${nf(w)} ${nf(t * handle)} ${nf(w)} ${nf(t)}`);
+  parts.push(`L${nf(w)} ${nf(h - t)}`);
+  parts.push(`C${nf(w)} ${nf(h - t * handle)} ${nf(w - t * handle)} ${nf(h)} ${nf(w - t)} ${nf(h)}`);
+  parts.push(`L${nf(t)} ${nf(h)}`);
+  parts.push(`C${nf(t * handle)} ${nf(h)} 0 ${nf(h - t * handle)} 0 ${nf(h - t)}`);
+  parts.push(`L0 ${nf(t)}`);
+  parts.push(`C0 ${nf(t * handle)} ${nf(t * handle)} 0 ${nf(t)} 0`);
   parts.push('Z');
   return parts.join(' ');
 }
 
-/** 方便调用：传 vp 尺寸 */
-export function mochiRectCommandsVp(widthVp: number, heightVp: number, radiusVp: number): string {
-  return mochiRectCommands(px(widthVp), px(heightVp), px(radiusVp));
+/** 方形封面用：传入 vp 尺寸 */
+export function mochiSquircle(sizeVp: number, radiusVp: number): PathShape {
+  const px = vp2px(sizeVp);
+  const r = vp2px(radiusVp);
+  return new PathShape({ commands: mochiRectCommands(px, px, r) });
 }
 
+/* ───────────────── 通用容器 ───────────────── */
+
 /**
- * 自带连续曲率圆角与描边的容器。
+ * 带底色、描边与背景模糊的容器。
+ *
+ * 用普通圆角（borderRadius），不是连续曲率——见文件头说明。
  * 用法：MochiSurface({ radius: 20 }) { Column() { ... } }
- * 内容会被同一条路径裁切，所以子元素不会露出直角。
  */
 @ComponentV2
 export struct MochiSurface {
@@ -115,61 +78,20 @@ export struct MochiSurface {
   @Param strokeWidth: number = 1;
   /** 容器宽度百分比。弹窗要留边距，所以不能固定 100 */
   @Param widthPercent: number = 100;
-  /** 背景模糊强度，0 表示不模糊。页签栏和迷你播放器要靠它透出下面的封面。
-   *  不能叫 blur：会和通用属性 .blur() 冲突，编译期直接报类型不兼容 */
+  /** 背景模糊强度，0 表示不模糊 */
   @Param backdrop: number = 0;
   @BuilderParam content: () => void;
 
-  @Local w: number = 0;
-  @Local h: number = 0;
-  @Local cmd: string = '';
-
-  private refresh(width: number, height: number): void {
-    if (width <= 0 || height <= 0) {
-      return;
-    }
-    const changed = Math.abs(width - this.w) > 0.5 || Math.abs(height - this.h) > 0.5;
-    if (!changed) {
-      return;
-    }
-    this.w = width;
-    this.h = height;
-    this.cmd = mochiRectCommands(px(width), px(height), px(this.radius));
-  }
-
   build() {
-    Stack({ alignContent: Alignment.TopStart }) {
-      if (this.cmd.length > 0) {
-        if (this.backdrop > 0) {
-          // 底色和模糊放在同一个被裁切的节点上，圆角外不会漏出方形模糊边
-          Column()
-            .width(this.w)
-            .height(this.h)
-            .backgroundColor(this.fillColor)
-            .backdropBlur(this.backdrop)
-            .clipShape(new PathShape({ commands: this.cmd }))
-        }
-
-        Shape() {
-          Path().commands(this.cmd)
-        }
-        .width(this.w)
-        .height(this.h)
-        .fill(this.backdrop > 0 ? Color.Transparent : this.fillColor)
-        .stroke(this.strokeColor)
-        .strokeWidth(this.strokeWidth)
-        .antiAlias(true)
-      }
-
-      Column() {
-        this.content()
-      }
-      .width('100%')
-      .clipShape(new PathShape({ commands: this.cmd }))
+    Column() {
+      this.content()
     }
     .width(`${this.widthPercent}%`)
-    .onAreaChange((oldValue: Area, newValue: Area) => {
-      this.refresh(Number(newValue.width), Number(newValue.height));
-    })
+    .borderRadius(cleanCornerRadiusFor(this.radius))
+    .backgroundColor(this.fillColor)
+    .backdropBlur(this.backdrop > 0 ? this.backdrop : 0)
+    .borderWidth(this.strokeWidth)
+    .borderColor(this.strokeColor)
+    .clip(true)
   }
 }

@@ -34,7 +34,7 @@ import { Song } from '../model/Song';
 import { Logger } from '../common/Logger';
 import { formatTime } from '../common/Format';
 import { MochiSwitch, MochiSlider, MochiSegmented, MochiRadius, MochiSpring } from '../common/MochiUI';
-import { MochiSurface } from '../common/MochiShape';
+import { MochiSurface, mochiSquircle } from '../common/MochiShape';
 
 const TEXT_MAIN: string = '#F5EDE8';
 const TEXT_SUB: string = '#A0938B';
@@ -2000,7 +2000,7 @@ struct Index {
   privacyDialog() {
     // 遮罩直接用 Stack 自身底色，避免多一层空容器把卡片的点击吃掉
     Stack() {
-      MochiSurface({ radius: 24, fillColor: '#2E2521', strokeColor: '#1FFFFFFF', widthPercent: 86 }) {
+      MochiSurface({ radius: 30, fillColor: '#2E2521', strokeColor: '#1FFFFFFF', widthPercent: 86 }) {
         Column({ space: 12 }) {
           Text('隐私与数据')
             .fontSize(18)
@@ -2416,7 +2416,7 @@ struct Index {
   @Builder
   createPlaylistDialog() {
     Column() {
-      MochiSurface({ radius: 22, fillColor: '#2E2521', strokeColor: '#1FFFFFFF', widthPercent: 80 }) {
+      MochiSurface({ radius: 30, fillColor: '#2E2521', strokeColor: '#1FFFFFFF', widthPercent: 80 }) {
         Column({ space: 14 }) {
           Text('新建歌单')
             .fontSize(15)
@@ -2473,7 +2473,7 @@ struct Index {
   @Builder
   pickerOverlay() {
     Column() {
-      MochiSurface({ radius: 22, fillColor: '#2E2521', strokeColor: '#1FFFFFFF', widthPercent: 84 }) {
+      MochiSurface({ radius: 30, fillColor: '#2E2521', strokeColor: '#1FFFFFFF', widthPercent: 84 }) {
         Column({ space: 10 }) {
           Row() {
             Text('加入歌单')
@@ -3255,21 +3255,21 @@ struct Index {
       Image(cover.thumbOf(song.path) as image.PixelMap)
         .width(size)
         .height(size)
-        .borderRadius(size * 0.22)
+        .clipShape(mochiSquircle(size, size * 0.22))
         .objectFit(ImageFit.Cover)
         .draggable(false)
     } else if (song !== null && song.coverUrl.length > 0) {
       Image(song.coverUrl)
         .width(size)
         .height(size)
-        .borderRadius(size * 0.22)
+        .clipShape(mochiSquircle(size, size * 0.22))
         .objectFit(ImageFit.Cover)
         .draggable(false)
     } else {
       Column()
         .width(size)
         .height(size)
-        .borderRadius(size * 0.22)
+        .clipShape(mochiSquircle(size, size * 0.22))
         .backgroundColor('#14FFFFFF')
     }
   }
