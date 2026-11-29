@@ -1,5 +1,6 @@
 import { PathShape } from '@kit.ArkUI';
 import { cleanCornerRadiusFor } from './MochiTokens';
+import { theme } from './MochiTheme';
 
 /**
  * mochi 圆角。
@@ -73,9 +74,11 @@ export function mochiSquircle(sizeVp: number, radiusVp: number): PathShape {
 @ComponentV2
 export struct MochiSurface {
   @Param radius: number = 20;
-  @Param fillColor: string = '#0DFFFFFF';
-  @Param strokeColor: string = '#18FFFFFF';
-  @Param strokeWidth: number = 1;
+  /** 留空则按当前风格取色：Clean 半透明、Material 实心 tonal */
+  @Param fillColor: string = '';
+  @Param strokeColor: string = '';
+  /** -1 表示按风格取（Clean 1、Material 0） */
+  @Param strokeWidth: number = -1;
   /** 容器宽度百分比。弹窗要留边距，所以不能固定 100 */
   @Param widthPercent: number = 100;
   /** 背景模糊强度，0 表示不模糊 */
@@ -88,10 +91,10 @@ export struct MochiSurface {
     }
     .width(`${this.widthPercent}%`)
     .borderRadius(cleanCornerRadiusFor(this.radius))
-    .backgroundColor(this.fillColor)
+    .backgroundColor(this.fillColor.length > 0 ? this.fillColor : theme.cardFill())
     .backdropBlur(this.backdrop > 0 ? this.backdrop : 0)
-    .borderWidth(this.strokeWidth)
-    .borderColor(this.strokeColor)
+    .borderWidth(this.strokeWidth >= 0 ? this.strokeWidth : theme.cardStrokeWidth())
+    .borderColor(this.strokeColor.length > 0 ? this.strokeColor : theme.cardStroke())
     .clip(true)
   }
 }

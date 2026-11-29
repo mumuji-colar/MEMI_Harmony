@@ -509,7 +509,11 @@ struct Index {
         Blank()
         Column({ space: 10 }) {
           if (this.player.currentPath.length > 0) {
-            this.miniPlayer()
+            Column() {
+              this.miniPlayer()
+            }
+            .width('100%')
+            .padding({ left: theme.isClean ? 0 : 14, right: theme.isClean ? 0 : 14, bottom: theme.isClean ? 0 : 8 })
           }
           // 宽屏用左侧导航栏，底部只留迷你播放器
           if (!this.isWide) {
@@ -517,11 +521,10 @@ struct Index {
           }
         }
         .width('100%')
-        .padding({
-          left: this.isWide ? this.railWidth + 14 : 14,
-          right: 14,
-          bottom: this.bottomInset + 8
-        })
+        .padding(theme.isClean
+          ? { left: this.isWide ? this.railWidth + 14 : 14, right: 14, bottom: this.bottomInset + 8 }
+          // Material：导航栏要通到屏幕边缘，留白改由迷你播放器自己加
+          : { left: this.isWide ? this.railWidth + 14 : 0, right: this.isWide ? 14 : 0, bottom: 0 })
       }
       .width('100%')
       .height('100%')
@@ -5798,13 +5801,23 @@ struct Index {
   @Builder
   tabBar() {
     Stack({ alignContent: Alignment.TopStart }) {
-      if (this.tabBarWidth > 0) {
+      if (this.tabBarWidth > 0 && theme.isClean) {
         Row()
           .width((this.tabBarWidth - 12) / 4)
           .height(52)
           .borderRadius(26)
           .backgroundColor(settings.accentSoft(0.18))
           .translate({ x: 6 + this.tab * ((this.tabBarWidth - 12) / 4), y: 6 })
+          .animation({ curve: MochiSpring.snappy(), duration: 420 })
+      }
+      // Material：指示器只包住图标，是 NavigationBar 的 pill
+      if (this.tabBarWidth > 0 && !theme.isClean) {
+        Row()
+          .width(56)
+          .height(32)
+          .borderRadius(16)
+          .backgroundColor(settings.accentSoft(0.22))
+          .translate({ x: this.tab * (this.tabBarWidth / 4) + (this.tabBarWidth / 4 - 56) / 2, y: 10 })
           .animation({ curve: MochiSpring.snappy(), duration: 420 })
       }
 
@@ -5815,8 +5828,8 @@ struct Index {
         this.tabItem('设置', 3, $r('app.media.ic_tab_settings'))
       }
       .width('100%')
-      .height(64)
-      .padding({ left: 6, right: 6, top: 6, bottom: 6 })
+      .height(theme.navHeight())
+      .padding(theme.isClean ? { left: 6, right: 6, top: 6, bottom: 6 } : { left: 0, right: 0, top: 4, bottom: 4 })
       .onTouch((e: TouchEvent) => {
         // 按下滑动经过哪个页签就选中哪个，和 mochi 标签栏一致
         if (e.touches.length === 0 || this.tabBarWidth <= 0) {
@@ -5825,8 +5838,9 @@ struct Index {
         if (e.type !== TouchType.Down && e.type !== TouchType.Move) {
           return;
         }
-        const seg = (this.tabBarWidth - 12) / 4;
-        const idx = Math.floor((e.touches[0].x - 6) / seg);
+        const pad = theme.isClean ? 6 : 0;
+        const seg = (this.tabBarWidth - pad * 2) / 4;
+        const idx = Math.floor((e.touches[0].x - pad) / seg);
         const hit = Math.max(0, Math.min(3, idx));
         if (hit !== this.tab) {
           this.jumpTab(hit);
@@ -5834,13 +5848,16 @@ struct Index {
       })
     }
     .width('100%')
-    .height(64)
-    .borderRadius(32)
-    .backgroundColor(this.chromeBg())
-    .backdropBlur(this.st.chromeGlass / 100 * 30)
-    .borderWidth(1)
-    .borderColor('#26FFFFFF')
-    .shadow({ radius: 20, color: MoColors.scrimMid, offsetX: 0, offsetY: 8 })
+    .height(theme.navHeight())
+    .borderRadius(theme.navRadius())
+    .backgroundColor(theme.isClean ? this.chromeBg() : theme.navFill())
+    .backdropBlur(theme.navBlur() ? this.st.chromeGlass / 100 * 30 : 0)
+    .borderWidth(theme.isClean ? 1 : 0)
+    .borderColor(theme.isClean ? '#26FFFFFF' : '#00000000')
+    .shadow(theme.isClean
+      ? { radius: 20, color: MoColors.scrimMid, offsetX: 0, offsetY: 8 }
+      : { radius: 0, color: '#00000000', offsetX: 0, offsetY: 0 })
+    .padding({ bottom: theme.isClean ? 0 : 6 })
     .onAreaChange((oldValue: Area, newValue: Area) => {
       this.tabBarWidth = Number(newValue.width);
     })
@@ -5860,7 +5877,7 @@ struct Index {
         .fontColor(this.tab === index ? settings.accent() : TEXT_SUB)
     }
     .layoutWeight(1)
-    .height(52)
+    .height(theme.isClean ? 52 : 64)
     .justifyContent(FlexAlign.Center)
     .onClick(() => {
       this.jumpTab(index);

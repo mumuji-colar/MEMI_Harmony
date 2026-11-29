@@ -78,6 +78,36 @@ export class MochiTheme {
     return this.isClean ? 999 : 12;
   }
 
+  /* 容器：Clean 用半透明 + 细描边，Material 用实心 tonal 面 + 无描边 */
+  cardFill(): string {
+    return this.isClean ? '#0DFFFFFF' : '#1F1D1B';
+  }
+
+  cardStroke(): string {
+    return this.isClean ? '#18FFFFFF' : '#00000000';
+  }
+
+  cardStrokeWidth(): number {
+    return this.isClean ? 1 : 0;
+  }
+
+  /* 底部导航：Clean 是悬浮胶囊，Material 是通栏 Surface */
+  navHeight(): number {
+    return this.isClean ? 64 : 80;
+  }
+
+  navRadius(): number {
+    return this.isClean ? 32 : 0;
+  }
+
+  navFill(): string {
+    return this.isClean ? '#00000000' : '#1B1716';
+  }
+
+  navBlur(): boolean {
+    return this.isClean;
+  }
+
   /* 间距 */
   pagePadding(): number {
     return this.isClean ? 20 : 16;
