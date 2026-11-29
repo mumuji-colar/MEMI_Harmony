@@ -71,6 +71,8 @@ struct Index {
   @Local tabFade: number = 1;
   /** 页签栏实测宽度，用来算 mochi 选中块的位移 */
   @Local tabBarWidth: number = 0;
+  /** 当前聚焦的输入框，用于画 Clean 的 50% 聚焦边框 */
+  @Local focusField: string = '';
   @Local tabShiftX: number = 0;
   /** 设置子页进出：横向推入 */
   @Local settingsFade: number = 1;
@@ -619,7 +621,7 @@ struct Index {
         .height('100%')
         .linearGradient({
           angle: 160,
-          colors: [['#151312', 0.0], ['#221D1B', 0.55], ['#191513', 1.0]]
+          colors: [[MoColors.pageTop, 0.0], [MoColors.pageMid, 0.55], [MoColors.pageBottom, 1.0]]
         })
 
       if (this.st.blur) {
@@ -769,7 +771,7 @@ struct Index {
               .fontColor(TEXT_SUB)
             Text('重试')
               .fontSize(11)
-              .fontColor('#1E1A18')
+              .fontColor(MoColors.onAccent)
               .height(32)
               .padding({ left: 18, right: 18 })
               .borderRadius(16)
@@ -920,7 +922,7 @@ struct Index {
               Blank()
               Text('播放全部')
                 .fontSize(11)
-                .fontColor('#1E1A18')
+                .fontColor(MoColors.onAccent)
                 .padding({ left: 10, right: 10, top: 5, bottom: 5 })
                 .borderRadius(12)
                 .backgroundColor(settings.accent())
@@ -2001,7 +2003,7 @@ struct Index {
   privacyDialog() {
     // 遮罩直接用 Stack 自身底色，避免多一层空容器把卡片的点击吃掉
     Stack() {
-      MochiSurface({ radius: 30, fillColor: '#2E2521', strokeColor: MoColors.fillStrong, widthPercent: 86 }) {
+      MochiSurface({ radius: 30, fillColor: MoColors.dialogSurface, strokeColor: MoColors.fillStrong, widthPercent: 86 }) {
         Column({ space: 12 }) {
           Text('隐私与数据')
             .fontSize(18)
@@ -2071,13 +2073,13 @@ struct Index {
         .width('100%')
         .constraintSize({ maxWidth: 420 })
         .padding({ top: 22, bottom: 18, left: 20, right: 20 })
-        .backgroundColor('#2E2521')
-        .shadow({ radius: 30, color: '#66000000', offsetX: 0, offsetY: 12 })
+        .backgroundColor(MoColors.dialogSurface)
+        .shadow({ radius: 30, color: MoColors.scrimMid, offsetX: 0, offsetY: 12 })
       }
     }
     .width('100%')
     .height('100%')
-    .backgroundColor('#CC000000')
+    .backgroundColor(MoColors.scrimDialog)
   }
 
   /** 隐私政策全文 */
@@ -2382,7 +2384,7 @@ struct Index {
           .layoutWeight(1)
         Text('播放全部')
           .fontSize(11)
-          .fontColor('#1E1A18')
+          .fontColor(MoColors.onAccent)
           .padding({ left: 10, right: 10, top: 5, bottom: 5 })
           .borderRadius(12)
           .backgroundColor(settings.accent())
@@ -2417,7 +2419,7 @@ struct Index {
   @Builder
   createPlaylistDialog() {
     Column() {
-      MochiSurface({ radius: 30, fillColor: '#2E2521', strokeColor: MoColors.fillStrong, widthPercent: 80 }) {
+      MochiSurface({ radius: 30, fillColor: MoColors.dialogSurface, strokeColor: MoColors.fillStrong, widthPercent: 80 }) {
         Column({ space: 14 }) {
           Text('新建歌单')
             .fontSize(15)
@@ -2431,6 +2433,14 @@ struct Index {
             .backgroundColor(MoColors.fillStrong)
             .borderRadius(12)
             .caretColor(settings.accent())
+            .borderWidth(1)
+            .borderColor(this.focusField === 'name' ? MoColors.focusBorder(settings.accent()) : Color.Transparent)
+            .onFocus(() => {
+              this.focusField = 'name';
+            })
+            .onBlur(() => {
+              this.focusField = '';
+            })
             .onChange((value: string) => {
               this.newName = value;
             })
@@ -2447,7 +2457,7 @@ struct Index {
               })
             Button('创建')
               .fontSize(13)
-              .fontColor('#1E1A18')
+              .fontColor(MoColors.onAccent)
               .backgroundColor(settings.accent())
               .height(42)
               .layoutWeight(1)
@@ -2460,21 +2470,21 @@ struct Index {
         }
         .width('100%')
         .padding(20)
-        .backgroundColor('#2E2521')
+        .backgroundColor(MoColors.dialogSurface)
         .transition(this.dialogTransition())
       }
     }
     .width('100%')
     .height('100%')
     .justifyContent(FlexAlign.Center)
-    .backgroundColor('#99000000')
+    .backgroundColor(MoColors.scrimStrong)
     .transition(this.backdropTransition())
   }
 
   @Builder
   pickerOverlay() {
     Column() {
-      MochiSurface({ radius: 30, fillColor: '#2E2521', strokeColor: MoColors.fillStrong, widthPercent: 84 }) {
+      MochiSurface({ radius: 30, fillColor: MoColors.dialogSurface, strokeColor: MoColors.fillStrong, widthPercent: 84 }) {
         Column({ space: 10 }) {
           Row() {
             Text('加入歌单')
@@ -2535,14 +2545,14 @@ struct Index {
         }
         .width('100%')
         .padding(18)
-        .backgroundColor('#2E2521')
+        .backgroundColor(MoColors.dialogSurface)
         .transition(this.dialogTransition())
       }
     }
     .width('100%')
     .height('100%')
     .justifyContent(FlexAlign.Center)
-    .backgroundColor('#99000000')
+    .backgroundColor(MoColors.scrimStrong)
     .transition(this.backdropTransition())
   }
 
@@ -2560,6 +2570,14 @@ struct Index {
         .backgroundColor(MoColors.fill)
         .borderRadius(20)
         .caretColor(settings.accent())
+        .borderWidth(1)
+        .borderColor(this.focusField === 'search' ? MoColors.focusBorder(settings.accent()) : Color.Transparent)
+        .onFocus(() => {
+          this.focusField = 'search';
+        })
+        .onBlur(() => {
+          this.focusField = '';
+        })
         .onChange((value: string) => {
           library.setQuery(value);
         })
@@ -2568,7 +2586,7 @@ struct Index {
       Text('＋')
         .fontSize(21)
         .fontWeight(FontWeight.Medium)
-        .fontColor('#1E1A18')
+        .fontColor(MoColors.onAccent)
         .width(40)
         .height(40)
         .borderRadius(20)
@@ -2840,6 +2858,14 @@ struct Index {
         .backgroundColor(MoColors.fill)
         .borderRadius(20)
         .caretColor(settings.accent())
+        .borderWidth(1)
+        .borderColor(this.focusField === 'search' ? MoColors.focusBorder(settings.accent()) : Color.Transparent)
+        .onFocus(() => {
+          this.focusField = 'search';
+        })
+        .onBlur(() => {
+          this.focusField = '';
+        })
         .onChange((value: string) => {
           this.online.keyword = value;
         })
@@ -2864,7 +2890,7 @@ struct Index {
 
       Text('搜索')
         .fontSize(11)
-        .fontColor('#1E1A18')
+        .fontColor(MoColors.onAccent)
         .height(40)
         .padding({ left: 14, right: 14 })
         .textAlign(TextAlign.Center)
@@ -2998,7 +3024,7 @@ struct Index {
           .textAlign(TextAlign.Center)
         Text('重试')
           .fontSize(11)
-          .fontColor('#1E1A18')
+          .fontColor(MoColors.onAccent)
           .height(32)
           .padding({ left: 18, right: 18 })
           .borderRadius(16)
@@ -3228,7 +3254,7 @@ struct Index {
           .fontColor('#F5EDE8')
           .padding({ left: 5, right: 5, top: 1, bottom: 1 })
           .borderRadius(8)
-          .backgroundColor('#66000000')
+          .backgroundColor(MoColors.scrimMid)
           .margin({ right: 5, bottom: 5 })
       }
       .width('100%')
@@ -3298,7 +3324,7 @@ struct Index {
           .fontColor('#F5EDE8')
           .padding({ left: 6, right: 6, top: 2, bottom: 2 })
           .borderRadius(8)
-          .backgroundColor('#66000000')
+          .backgroundColor(MoColors.scrimMid)
           .margin({ right: 6, bottom: 6 })
       }
       .width(124)
@@ -3463,7 +3489,7 @@ struct Index {
         Blank()
         Text('播放全部')
           .fontSize(11)
-          .fontColor('#1E1A18')
+          .fontColor(MoColors.onAccent)
           .padding({ left: 10, right: 10, top: 5, bottom: 5 })
           .borderRadius(12)
           .backgroundColor(settings.accent())
@@ -4115,7 +4141,7 @@ struct Index {
           .height(26)
           .borderRadius(13)
           .textAlign(TextAlign.Center)
-          .backgroundColor('#66000000')
+          .backgroundColor(MoColors.scrimMid)
       }
       Column({ space: 5 }) {
         Text(m.name)
@@ -4410,7 +4436,7 @@ struct Index {
     .padding({ left: 20, right: 20, top: this.topInset + 8, bottom: this.bottomInset + 8 })
     .linearGradient({
       angle: 170,
-      colors: [[settings.tintBackdrop(0.18), 0.0], ['#241D1A', 0.4], ['#12100F', 1.0]]
+      colors: [[settings.tintBackdrop(0.18), 0.0], [MoColors.surfaceOverlay, 0.4], [MoColors.pageDeepest, 1.0]]
     })
     .transition(this.routeTransition(260, 200))
   }
@@ -4446,7 +4472,7 @@ struct Index {
       Column()
         .width('100%')
         .height('100%')
-        .backgroundColor('#99000000')
+        .backgroundColor(MoColors.scrimStrong)
         .onClick(() => {
           this.closeSongActions();
         })
@@ -4523,7 +4549,7 @@ struct Index {
         .width('100%')
         .padding({ top: 14, bottom: this.bottomInset + 10, left: 16, right: 16 })
         .borderRadius({ topLeft: 22, topRight: 22 })
-        .backgroundColor('#241D1A')
+        .backgroundColor(MoColors.surfaceOverlay)
       }
       .width('100%')
       .height('100%')
@@ -4716,7 +4742,7 @@ struct Index {
   loginTabChip(label: string, tab: number) {
     Text(label)
       .fontSize(11)
-      .fontColor(this.loginTab === tab ? '#1E1A18' : TEXT_SUB)
+      .fontColor(this.loginTab === tab ? MoColors.onAccent : TEXT_SUB)
       .height(32)
       .layoutWeight(1)
       .borderRadius(16)
@@ -4759,7 +4785,7 @@ struct Index {
               .textAlign(TextAlign.Center)
             Text('刷新二维码')
               .fontSize(11)
-              .fontColor('#1E1A18')
+              .fontColor(MoColors.onAccent)
               .height(32)
               .padding({ left: 18, right: 18 })
               .borderRadius(16)
@@ -4848,7 +4874,7 @@ struct Index {
             })
           Text('登录')
             .fontSize(11)
-            .fontColor('#1E1A18')
+            .fontColor(MoColors.onAccent)
             .height(34)
             .layoutWeight(1)
             .borderRadius(17)
@@ -5272,7 +5298,7 @@ struct Index {
         Blank()
         Text('播放全部')
           .fontSize(11)
-          .fontColor('#1E1A18')
+          .fontColor(MoColors.onAccent)
           .padding({ left: 10, right: 10, top: 5, bottom: 5 })
           .borderRadius(12)
           .backgroundColor(settings.accent())
@@ -5470,7 +5496,7 @@ struct Index {
           .width('100%')
         Text('播放全部')
           .fontSize(11)
-          .fontColor('#1E1A18')
+          .fontColor(MoColors.onAccent)
           .padding({ left: 12, right: 12, top: 5, bottom: 5 })
           .borderRadius(12)
           .backgroundColor(settings.accent())
@@ -5794,7 +5820,7 @@ struct Index {
     .backdropBlur(this.st.chromeGlass / 100 * 30)
     .borderWidth(1)
     .borderColor('#26FFFFFF')
-    .shadow({ radius: 20, color: '#66000000', offsetX: 0, offsetY: 8 })
+    .shadow({ radius: 20, color: MoColors.scrimMid, offsetX: 0, offsetY: 8 })
     .onAreaChange((oldValue: Area, newValue: Area) => {
       this.tabBarWidth = Number(newValue.width);
     })
@@ -6389,7 +6415,7 @@ struct Index {
           .height('100%')
           .linearGradient({
             angle: 160,
-            colors: [[this.playerBackdrop(), 0.0], ['#1A1512', 1.0]]
+            colors: [[this.playerBackdrop(), 0.0], [MoColors.pageDeep, 1.0]]
           })
       }
 
@@ -6399,7 +6425,7 @@ struct Index {
         .linearGradient({
           angle: 180,
           colors: [
-            ['#66000000', 0.0],
+            [MoColors.scrimMid, 0.0],
             ['#4D000000', 0.38],
             ['#E0120F0D', 0.80],
             ['#F7120F0D', 1.0]

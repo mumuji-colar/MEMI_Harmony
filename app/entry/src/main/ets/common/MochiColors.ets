@@ -41,6 +41,25 @@ export function withAlpha(hex: string, alpha: number): string {
  * 用法：MoColors.onSurface / MoColors.primary(settings.accent())
  */
 export class MoColors {
+  /* 页面底色渐变（首页背景三停靠点） */
+  static readonly pageTop: string = '#151312';
+  static readonly pageMid: string = '#221D1B';
+  static readonly pageBottom: string = '#191513';
+  /** 播放页更深的底色 */
+  static readonly pageDeep: string = '#1A1512';
+  static readonly pageDeepest: string = '#12100F';
+  /** 播放页封面暗层叠加 */
+  static readonly surfaceOverlay: string = '#241D1A';
+  /** 弹窗/面板实心底 */
+  static readonly dialogSurface: string = '#2E2521';
+  /** 主题色上的文字 */
+  static readonly onAccent: string = '#1E1A18';
+
+  /* 遮罩：轻 / 中 / 强 / 对话框 */
+  static readonly scrimMid: string = '#66000000';
+  static readonly scrimStrong: string = '#99000000';
+  static readonly scrimDialog: string = '#CC000000';
+
   /* 底色与容器：四档递进，越靠下越亮 */
   static readonly surface: string = '#151312';
   static readonly surfaceDim: string = '#191513';
