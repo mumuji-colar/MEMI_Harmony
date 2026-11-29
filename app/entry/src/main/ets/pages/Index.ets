@@ -1361,9 +1361,12 @@ struct Index {
       this.settingsSectionIntro('显示', '低端机可以关掉毛玻璃与缩略图')
       MochiSurface({ radius: theme.card() }) {
         Column() {
-        this.settingsToggleRow('毛玻璃效果', '关闭后更省电，低端机更流畅', this.st.blur, (on: boolean) => {
-          settings.setBlur(on);
-        })
+        // Material 的底栏是实心面，没有再开毛玻璃的意义，直接不显示这个开关
+        if (theme.isClean) {
+          this.settingsToggleRow('毛玻璃效果', '关闭后更省电，低端机更流畅', this.st.blur, (on: boolean) => {
+            settings.setBlur(on);
+          })
+        }
         this.settingsDivider()
         this.chromeGlassSlider()
         this.settingsDivider()
@@ -5712,7 +5715,7 @@ struct Index {
       radius: 20,
       fillColor: this.chromeBg(),
       strokeColor: MoColors.fillStrong,
-      backdrop: this.st.chromeGlass / 100 * 30
+      backdrop: theme.isClean ? this.st.chromeGlass / 100 * 30 : 0
     }) {
       Row({ space: 12 }) {
       Stack() {
@@ -5812,13 +5815,21 @@ struct Index {
       }
       // Material：指示器只包住图标，是 NavigationBar 的 pill
       if (this.tabBarWidth > 0 && !theme.isClean) {
-        Row()
-          .width(56)
-          .height(32)
-          .borderRadius(16)
-          .backgroundColor(settings.accentSoft(0.22))
-          .translate({ x: this.tab * (this.tabBarWidth / 4) + (this.tabBarWidth / 4 - 56) / 2, y: 10 })
-          .animation({ curve: MochiSpring.snappy(), duration: 420 })
+        // 整格容器居中，避免手算偏移把药丸和图标错开
+        Column() {
+          Row()
+            .width(56)
+            .height(32)
+            .borderRadius(16)
+            .backgroundColor(settings.accentSoft(0.22))
+        }
+        .width(this.tabBarWidth / 4)
+        .height(64)
+        .alignItems(HorizontalAlign.Center)
+        .justifyContent(FlexAlign.Start)
+        .padding({ top: 7 })
+        .translate({ x: this.tab * (this.tabBarWidth / 4), y: 0 })
+        .animation({ curve: MochiSpring.snappy(), duration: 420 })
       }
 
       Row() {

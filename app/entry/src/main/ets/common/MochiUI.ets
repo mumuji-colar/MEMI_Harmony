@@ -1,16 +1,13 @@
 import { curves } from '@kit.ArkUI';
 import { settings } from '../service/SettingsService';
+import { theme } from './MochiTheme';
 
 /**
- * mochiUI 的鸿蒙侧实现。
+ * 自绘控件：开关、滑块、分段控件。
  *
- * 只覆盖 App 实际用到的部分：开关、滑块、分段控件、卡片圆角与弹簧手感。
- * 尺寸与弹簧参数取自 mochi-compose 0.1.180：
- * - Switch: 轨道 64×28，滑块 38×24，内缩 2
- * - Slider: 轨道 6，滑块 38×24，触控高 44
- * - SegmentedControl: 高 36，内缩 2，段内边距 14
- * - 形状刻度：4 / 8 / 12 / 16 / 20 / 28 / 32 / 48
- * - 弹簧：response 秒 + 阻尼比，等价于 springMotion(response, damping)
+ * 两套形制由 MochiTheme 决定：
+ * - Clean（mochi）：Switch 64×28 / 滑块 38×24 / Segmented 36 高胶囊
+ * - Material 3：Switch 52×32 / 滑块 20 圆点 / Segmented 40 高描边
  */
 
 /** 形状刻度，对应 mochi 的 MochiShapes */
@@ -25,36 +22,37 @@ export class MochiRadius {
   static readonly HUGE: number = 48;
 }
 
-/** mochi 的弹簧预设：smooth / crisp / snappy / bouncy */
+/** mochi 的弹簧预设 */
 export class MochiSpring {
-  /** 临界阻尼，不回弹 */
   static smooth(): ICurve {
     return curves.springMotion(0.32, 0.88);
   }
 
-  /** 一点点回弹 */
   static crisp(): ICurve {
     return curves.springMotion(0.3, 0.9);
   }
 
-  /** 利落、带一点回弹，控件默认用它 */
   static snappy(): ICurve {
     return curves.springMotion(0.24, 0.80);
   }
 
-  /** 明显回弹 */
   static bouncy(): ICurve {
     return curves.springMotion(0.29, 0.70);
   }
 
-  /** 跟手拖动松手后的归位（mochi 的 MochiFollowSpring：response 0.36 / 阻尼 0.68） */
   static follow(): ICurve {
     return curves.springMotion(0.36, 0.68);
   }
 }
 
+/* Clean 的底槽与滑块 */
 const TRACK_OFF: string = '#3DFFFFFF';
 const THUMB: string = '#FFFFFF';
+/* Material 的底槽、未选中滑块、描边 */
+const M3_TRACK_OFF: string = '#4A403A';
+const M3_THUMB_OFF: string = '#8A7F79';
+const M3_ON_PRIMARY: string = '#1E1A18';
+const M3_OUTLINE: string = '#3F3733';
 
 @ComponentV2
 export struct MochiSwitch {
@@ -75,29 +73,58 @@ export struct MochiSwitch {
     this.visual = this.isOn;
   }
 
+  private trackW(): number {
+    return theme.isClean ? 64 : 52;
+  }
+
+  private trackH(): number {
+    return theme.isClean ? 28 : 32;
+  }
+
+  private thumbW(): number {
+    return theme.isClean ? 38 : 24;
+  }
+
+  private thumbH(): number {
+    return theme.isClean ? 24 : 24;
+  }
+
+  private inset(): number {
+    return theme.isClean ? 2 : 4;
+  }
+
   build() {
     Stack({ alignContent: Alignment.TopStart }) {
       Row()
-        .width(64)
-        .height(28)
-        .borderRadius(14)
-        .backgroundColor(this.visual ? settings.accent() : TRACK_OFF)
+        .width(this.trackW())
+        .height(this.trackH())
+        .borderRadius(this.trackH() / 2)
+        .backgroundColor(this.visual
+          ? settings.accent()
+          : (theme.isClean ? TRACK_OFF : M3_TRACK_OFF))
 
+      // Material 的滑块在开启态用 onPrimary 深色，压在主题色轨道上
       Row()
-        .width(38)
-        .height(24)
-        .borderRadius(12)
-        .backgroundColor(THUMB)
-        .shadow({ radius: 6, color: '#38000000', offsetX: 0, offsetY: 2 })
+        .width(this.thumbW())
+        .height(this.thumbH())
+        .borderRadius(this.thumbH() / 2)
+        .backgroundColor(theme.isClean
+          ? THUMB
+          : (this.visual ? M3_ON_PRIMARY : M3_THUMB_OFF))
+        .shadow({ radius: theme.isClean ? 6 : 0, color: '#38000000', offsetX: 0, offsetY: 2 })
         .scale({ x: this.pressed ? 1.06 : 1, y: this.pressed ? 1.06 : 1 })
-        .translate({ x: this.visual ? 22 : 2, y: 2 })
+        .translate({
+          x: this.visual
+            ? this.trackW() - this.thumbW() - this.inset()
+            : this.inset(),
+          y: (this.trackH() - this.thumbH()) / 2
+        })
         .animation({ curve: MochiSpring.follow(), duration: 360 })
     }
-    .width(64)
-    .height(28)
+    .width(this.trackW())
+    .height(this.trackH())
     .onTouch((event: TouchEvent) => {
-      // 按下时只做缩放反馈，抬手才切换。
-      // 不能同时挂 onClick：Down 改状态会触发重建，点击手势会被打断。
+      // 按下只做缩放反馈，抬手才切换；不能同时挂 onClick，Down 改状态会打断手势
       if (event.type === TouchType.Down) {
         this.pressed = true;
       } else if (event.type === TouchType.Up) {
@@ -116,7 +143,6 @@ export struct MochiSlider {
   @Param value: number = 0;
   @Param min: number = 0;
   @Param max: number = 100;
-  /** 是否显示右侧数值 */
   @Param showValue: boolean = false;
   @Param valueText: string = '';
   @Event onChange: (value: number) => void = (value: number) => {
@@ -128,6 +154,8 @@ export struct MochiSlider {
   @Local dragging: boolean = false;
   @Local dragValue: number = 0;
 
+  private static readonly HEIGHT: number = 44;
+
   private ratio(): number {
     const span = this.max - this.min;
     if (span <= 0) {
@@ -138,7 +166,15 @@ export struct MochiSlider {
   }
 
   private thumbW(): number {
-    return 38;
+    return theme.isClean ? 38 : 20;
+  }
+
+  private thumbH(): number {
+    return theme.isClean ? 24 : 20;
+  }
+
+  private trackH(): number {
+    return theme.isClean ? 6 : 4;
   }
 
   private travel(): number {
@@ -156,35 +192,35 @@ export struct MochiSlider {
         // 底轨
         Row()
           .width('100%')
-          .height(6)
-          .borderRadius(3)
-          .backgroundColor(TRACK_OFF)
-          .position({ x: 0, y: 19 })
+          .height(this.trackH())
+          .borderRadius(this.trackH() / 2)
+          .backgroundColor(theme.isClean ? TRACK_OFF : M3_TRACK_OFF)
+          .position({ x: 0, y: (MochiSlider.HEIGHT - this.trackH()) / 2 })
 
         // 已走过的部分
         Row()
-          .width(Math.max(0, this.ratio() * this.travel() + 19))
-          .height(6)
-          .borderRadius(3)
+          .width(Math.max(0, this.ratio() * this.travel() + this.thumbW() / 2))
+          .height(this.trackH())
+          .borderRadius(this.trackH() / 2)
           .backgroundColor(settings.accent())
-          .position({ x: 0, y: 19 })
+          .position({ x: 0, y: (MochiSlider.HEIGHT - this.trackH()) / 2 })
 
-        // 滑块
+        // 滑块：Clean 是竖椭圆，Material 是圆点
         Row()
           .width(this.thumbW())
-          .height(24)
-          .borderRadius(12)
-          .backgroundColor(THUMB)
-          .shadow({ radius: 8, color: '#40000000', offsetX: 0, offsetY: 2 })
+          .height(this.thumbH())
+          .borderRadius(this.thumbH() / 2)
+          .backgroundColor(theme.isClean ? THUMB : settings.accent())
+          .shadow({ radius: theme.isClean ? 8 : 0, color: '#40000000', offsetX: 0, offsetY: 2 })
           .scale({
-            x: this.dragging ? 1.06 : 1,
-            y: this.dragging ? 1.08 : 1
+            x: this.dragging ? (theme.isClean ? 1.06 : 1.15) : 1,
+            y: this.dragging ? (theme.isClean ? 1.08 : 1.15) : 1
           })
-          .position({ x: this.ratio() * this.travel(), y: 10 })
+          .position({ x: this.ratio() * this.travel(), y: (MochiSlider.HEIGHT - this.thumbH()) / 2 })
           .animation({ curve: MochiSpring.follow(), duration: 320 })
       }
       .layoutWeight(1)
-      .height(44)
+      .height(MochiSlider.HEIGHT)
       .hitTestBehavior(HitTestMode.None)
       .onAreaChange((oldValue: Area, newValue: Area) => {
         this.barWidth = Number(newValue.width);
@@ -230,26 +266,36 @@ export struct MochiSegmented {
 
   @Local barWidth: number = 0;
 
+  private static readonly CLEAN_H: number = 36;
+  private static readonly M3_H: number = 40;
+  private static readonly INSET: number = 2;
+
   private segWidth(): number {
     const n = this.items.length;
     if (n <= 0 || this.barWidth <= 0) {
       return 0;
     }
-    return (this.barWidth - 4) / n;
+    const inner = theme.isClean ? this.barWidth - MochiSegmented.INSET * 2 : this.barWidth;
+    return inner / n;
   }
 
   build() {
     Stack({ alignContent: Alignment.TopStart }) {
-      // 选中块
-      Row()
-        .width(this.segWidth())
-        .height(32)
-        .borderRadius(16)
-        .backgroundColor(settings.accentSoft(0.20))
-        .borderWidth(1)
-        .borderColor(settings.accentSoft(0.32))
-        .translate({ x: 2 + this.index * this.segWidth(), y: 2 })
-        .animation({ curve: MochiSpring.snappy(), duration: 420 })
+      // Clean 是整块滑动的选中底；Material 用分段自己的填充色，不滑动
+      if (theme.isClean) {
+        Row()
+          .width(this.segWidth())
+          .height(MochiSegmented.CLEAN_H - MochiSegmented.INSET * 2)
+          .borderRadius(16)
+          .backgroundColor(settings.accentSoft(0.20))
+          .borderWidth(1)
+          .borderColor(settings.accentSoft(0.32))
+          .translate({
+            x: MochiSegmented.INSET + this.index * this.segWidth(),
+            y: MochiSegmented.INSET
+          })
+          .animation({ curve: MochiSpring.snappy(), duration: 420 })
+      }
 
       Row() {
         ForEach(this.items, (label: string, i: number) => {
@@ -258,20 +304,26 @@ export struct MochiSegmented {
             .fontWeight(this.index === i ? FontWeight.Medium : FontWeight.Normal)
             .fontColor(this.index === i ? settings.accent() : '#B8FFFFFF')
             .textAlign(TextAlign.Center)
-            .height(36)
+            .height(theme.isClean ? MochiSegmented.CLEAN_H : MochiSegmented.M3_H)
             .layoutWeight(1)
+            .borderRadius(theme.isClean ? 0 : 18)
+            .backgroundColor(theme.isClean
+              ? Color.Transparent
+              : (this.index === i ? settings.accentSoft(0.20) : Color.Transparent))
             .onClick(() => {
               this.onSelect(i);
             })
         }, (label: string, i: number) => `${label}_${i}`)
       }
       .width('100%')
-      .padding({ left: 2, right: 2 })
+      .padding({ left: theme.isClean ? MochiSegmented.INSET : 0, right: theme.isClean ? MochiSegmented.INSET : 0 })
     }
     .width('100%')
-    .height(36)
-    .borderRadius(18)
-    .backgroundColor(TRACK_OFF)
+    .height(theme.isClean ? MochiSegmented.CLEAN_H : MochiSegmented.M3_H)
+    .borderRadius(theme.isClean ? 18 : 20)
+    .borderWidth(theme.isClean ? 0 : 1)
+    .borderColor(theme.isClean ? '#00000000' : M3_OUTLINE)
+    .backgroundColor(theme.isClean ? TRACK_OFF : '#00000000')
     .onAreaChange((oldValue: Area, newValue: Area) => {
       this.barWidth = Number(newValue.width);
     })
