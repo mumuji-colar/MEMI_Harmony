@@ -52,6 +52,7 @@ interface SettingsRecord {
   /** 界面缩放 0.9 / 1.0 / 1.1 */
   uiScale?: number;
   uiStyle?: number;
+  dark?: boolean;
   /** 同名外挂歌词优先于内嵌标签 */
   externalLyricFirst?: boolean;
   /** 网易云拿不到地址时去 B 站找同名音源 */
@@ -96,6 +97,8 @@ export class SettingsState {
   @Trace uiScale: number = 1.0;
   /** 0 = Material，1 = Clean */
   @Trace uiStyle: number = MochiUiStyle.Clean;
+  /** 深色为 true */
+  @Trace dark: boolean = true;
   /** 同名外挂 .lrc/.yrc/.ttml 优先，否则先读音频内嵌标签 */
   @Trace externalLyricFirst: boolean = true;
   /**
@@ -147,6 +150,8 @@ export class SettingsService {
       this.state.uiScale = this.clampUi(rec.uiScale);
     this.state.uiStyle = rec.uiStyle === MochiUiStyle.Material ? MochiUiStyle.Material : MochiUiStyle.Clean;
     theme.setStyle(this.state.uiStyle);
+    this.state.dark = rec.dark !== false;
+    theme.setDark(this.state.dark);
     if (this.state.uiStyle === MochiUiStyle.Material) {
       this.state.blur = false;
       this.state.chromeGlass = 0;
@@ -316,6 +321,12 @@ export class SettingsService {
     await this.save();
   }
 
+  async setDark(v: boolean): Promise<void> {
+    this.state.dark = v;
+    theme.setDark(v);
+    await this.save();
+  }
+
   async setUiStyle(v: number): Promise<void> {
     this.state.uiStyle = v === MochiUiStyle.Material ? MochiUiStyle.Material : MochiUiStyle.Clean;
     theme.setStyle(this.state.uiStyle);
@@ -368,6 +379,7 @@ export class SettingsService {
       motionLevel: this.state.motionLevel,
       uiScale: this.state.uiScale,
       uiStyle: this.state.uiStyle,
+    dark: this.state.dark,
       externalLyricFirst: this.state.externalLyricFirst,
       autoSource: this.state.autoSource
     };
@@ -403,6 +415,8 @@ export class SettingsService {
       this.state.uiScale = this.clampUi(rec.uiScale);
     this.state.uiStyle = rec.uiStyle === MochiUiStyle.Material ? MochiUiStyle.Material : MochiUiStyle.Clean;
     theme.setStyle(this.state.uiStyle);
+    this.state.dark = rec.dark !== false;
+    theme.setDark(this.state.dark);
     if (this.state.uiStyle === MochiUiStyle.Material) {
       this.state.blur = false;
       this.state.chromeGlass = 0;
@@ -506,6 +520,7 @@ export class SettingsService {
       motionLevel: this.state.motionLevel,
       uiScale: this.state.uiScale,
       uiStyle: this.state.uiStyle,
+    dark: this.state.dark,
       externalLyricFirst: this.state.externalLyricFirst,
       autoSource: this.state.autoSource
     };

@@ -58,9 +58,8 @@ export function mochiRectCommands(widthPx: number, heightPx: number, radiusPx: n
 
 /** 方形封面用：传入 vp 尺寸 */
 export function mochiSquircle(sizeVp: number, radiusVp: number): PathShape {
-  const px = vp2px(sizeVp);
-  const r = vp2px(radiusVp);
-  return new PathShape({ commands: mochiRectCommands(px, px, r) });
+  // PathShape 的坐标是 vp，不要再转 px，否则路径会被放大 1.5 倍、圆角看着像正圆
+  return new PathShape({ commands: mochiRectCommands(sizeVp, sizeVp, radiusVp) });
 }
 
 /* ───────────────── 通用容器 ───────────────── */
@@ -96,5 +95,7 @@ export struct MochiSurface {
     .borderWidth(this.strokeWidth >= 0 ? this.strokeWidth : theme.cardStrokeWidth())
     .borderColor(this.strokeColor.length > 0 ? this.strokeColor : theme.cardStroke())
     .clip(true)
+    // 切换风格/深浅色时，圆角与底色做补间，不要生硬跳变
+    .animation({ duration: 220, curve: Curve.EaseInOut })
   }
 }

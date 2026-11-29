@@ -1,10 +1,28 @@
 /**
- * mochi 语义色。
+ * mochi 语义色，深/浅两套。
  *
- * 第一版只做静态深色基线 + 种子色（accent）生成，不做壁纸动态取色。
- * 明暗判定看色板 background 的 WCAG 相对亮度，而不是系统深浅色状态——
- * App 支持用户手选深色，跟系统浅色时取反会取错。
+ * 明暗由 App 自己的开关决定，不看系统主题——用户可以在浅色系统上手动选深色。
+ * 页面在 build 里读这些属性，切换时因为 @Trace 变化会重建。
  */
+
+/**
+ * 明暗状态放在 @ObservedV2 里：颜色 getter 读 scheme.dark 时会被登记成依赖，
+ * 纯模块变量做不到这一点，切换后页面不会重建。
+ */
+@ObservedV2
+export class ColorScheme {
+  @Trace dark: boolean = true;
+}
+
+export const scheme = new ColorScheme();
+
+export function setDarkMode(v: boolean): void {
+  scheme.dark = v;
+}
+
+export function isDarkMode(): boolean {
+  return scheme.dark;
+}
 
 /** sRGB 通道线性化 */
 function channel(c: number): number {
@@ -24,7 +42,6 @@ export function relativeLuminance(hex: string): number {
     + 0.0722 * channel(hexByte(rgb, 4));
 }
 
-/** 阈值 0.5：看最终底色，不看系统主题 */
 export function isDarkScheme(background: string): boolean {
   return relativeLuminance(background) < 0.5;
 }
@@ -36,101 +53,176 @@ export function withAlpha(hex: string, alpha: number): string {
   return `#${aa}${hex.replace('#', '').substring(0, 6)}`;
 }
 
-/**
- * 语义色槽位。primary 系列跟随用户选的主题色，其余是深色基线。
- * 用法：MoColors.onSurface / MoColors.primary(settings.accent())
- */
 export class MoColors {
-  /* 页面底色渐变（首页背景三停靠点） */
-  static readonly pageTop: string = '#151312';
-  static readonly pageMid: string = '#221D1B';
-  static readonly pageBottom: string = '#191513';
-  /** 播放页更深的底色 */
-  static readonly pageDeep: string = '#1A1512';
-  static readonly pageDeepest: string = '#12100F';
-  /** 播放页封面暗层叠加 */
-  static readonly surfaceOverlay: string = '#241D1A';
-  /** 弹窗/面板实心底 */
-  static readonly dialogSurface: string = '#2E2521';
-  /** 主题色上的文字 */
-  static readonly onAccent: string = '#1E1A18';
+  /* 页面底色渐变三停靠点 */
+  static get pageTop(): string {
+    return scheme.dark ? '#151312' : '#FBF7F4';
+  }
 
-  /* 遮罩：轻 / 中 / 强 / 对话框 */
-  static readonly scrimMid: string = '#66000000';
-  static readonly scrimStrong: string = '#99000000';
-  static readonly scrimDialog: string = '#CC000000';
+  static get pageMid(): string {
+    return scheme.dark ? '#221D1B' : '#F6EFE9';
+  }
 
-  /* 底色与容器：四档递进，越靠下越亮 */
-  static readonly surface: string = '#151312';
-  static readonly surfaceDim: string = '#191513';
-  static readonly surfaceContainerLowest: string = '#1B1716';
-  static readonly surfaceContainerLow: string = '#221D1B';
-  static readonly surfaceContainer: string = '#262120';
-  static readonly surfaceContainerHigh: string = '#2A2523';
-  static readonly surfaceContainerHighest: string = '#2E2825';
+  static get pageBottom(): string {
+    return scheme.dark ? '#191513' : '#FAF5F1';
+  }
+
+  static get pageDeep(): string {
+    return scheme.dark ? '#1A1512' : '#F3ECE6';
+  }
+
+  static get pageDeepest(): string {
+    return scheme.dark ? '#12100F' : '#EFE7E0';
+  }
+
+  /* 容器 */
+  static get surface(): string {
+    return scheme.dark ? '#151312' : '#FBF7F4';
+  }
+
+  static get surfaceDim(): string {
+    return scheme.dark ? '#191513' : '#F3ECE6';
+  }
+
+  static get surfaceContainerLow(): string {
+    return scheme.dark ? '#221D1B' : '#FFFFFF';
+  }
+
+  static get surfaceContainer(): string {
+    return scheme.dark ? '#262120' : '#FCF8F5';
+  }
+
+  static get surfaceContainerHigh(): string {
+    return scheme.dark ? '#2A2523' : '#F7F1EC';
+  }
+
+  static get surfaceOverlay(): string {
+    return scheme.dark ? '#241D1A' : '#EDE4DC';
+  }
 
   /* 前景 */
-  static readonly onSurface: string = '#F5EDE8';
-  static readonly onSurfaceVariant: string = '#A0938B';
-  static readonly onSurfaceFaint: string = '#7A6A62';
+  static get onSurface(): string {
+    return scheme.dark ? '#F5EDE8' : '#201B18';
+  }
+
+  static get onSurfaceVariant(): string {
+    return scheme.dark ? '#A0938B' : '#6B5F57';
+  }
+
+  static get onSurfaceFaint(): string {
+    return scheme.dark ? '#7A6A62' : '#8C8079';
+  }
 
   /* 描边 */
-  static readonly outline: string = '#4A403A';
-  static readonly outlineVariant: string = '#332C28';
+  static get outline(): string {
+    return scheme.dark ? '#4A403A' : '#D9CEC5';
+  }
+
+  static get outlineVariant(): string {
+    return scheme.dark ? '#332C28' : '#E7DDD5';
+  }
 
   /* 状态 */
-  static readonly error: string = '#FF6B6B';
-  static readonly onError: string = '#1E1A18';
+  static get error(): string {
+    return scheme.dark ? '#FF6B6B' : '#C62828';
+  }
 
-  /* 弹出层遮罩 */
-  static readonly scrim50: string = '#80000000';
-  static readonly scrim30: string = '#4D000000';
+  /* 弹窗/面板实心底 */
+  static get dialogSurface(): string {
+    return scheme.dark ? '#2E2521' : '#FFFFFF';
+  }
+
+  /** 主题色上的文字 */
+  static get onAccent(): string {
+    return scheme.dark ? '#1E1A18' : '#FFFFFF';
+  }
+
+  /* 遮罩 */
+  static get scrimMid(): string {
+    return scheme.dark ? '#66000000' : '#33000000';
+  }
+
+  static get scrimStrong(): string {
+    return scheme.dark ? '#99000000' : '#66000000';
+  }
+
+  static get scrimDialog(): string {
+    return scheme.dark ? '#CC000000' : '#66000000';
+  }
+
+  /** 悬浮胶囊的色调底（毛玻璃底下那一层） */
+  static get navTint(): string {
+    return scheme.dark ? '#38322E' : '#FBF6F2';
+  }
+
+  /** 导航栏实心底 */
+  static get navSurface(): string {
+    return scheme.dark ? '#1B1716' : '#FFFFFF';
+  }
+
+  /** 未选中的底槽（开关、分段、输入框） */
+  static get trackOff(): string {
+    return scheme.dark ? '#3DFFFFFF' : '#14000000';
+  }
+
+  /** 通用卡片底（Clean 的半透明卡） */
+  static get card(): string {
+    return MoColors.glassCard;
+  }
+
+  /** Clean 卡片：深色是半透明，浅色是白面 */
+  static get glassCard(): string {
+    return scheme.dark ? '#0DFFFFFF' : '#F2FFFFFF';
+  }
+
+  static get glassCardStroke(): string {
+    return scheme.dark ? '#18FFFFFF' : '#C9E8DED6';
+  }
+
+  /** Material 卡片：实心 tonal */
+  static get solidCard(): string {
+    return scheme.dark ? '#1F1D1B' : '#FFFFFF';
+  }
+
+  static get solidCardStroke(): string {
+    return scheme.dark ? '#00000000' : '#00000000';
+  }
+
+  /* 半透明填充（跟随前景色，不是白色） */
+  static get fill(): string {
+    return withAlpha(MoColors.onSurface, 0.06);
+  }
+
+  static get fillStrong(): string {
+    return withAlpha(MoColors.onSurface, 0.12);
+  }
+
+  static get hairline(): string {
+    return withAlpha(MoColors.onSurface, 0.06);
+  }
+
+  static get coverPlaceholder(): string {
+    return withAlpha(MoColors.onSurface, 0.08);
+  }
 
   /** 主题色 */
   static primary(accent: string): string {
     return accent;
   }
 
-  /** 主题色上的文字：深色 */
   static onPrimary(): string {
-    return '#1E1A18';
+    return MoColors.onAccent;
   }
 
-  /** 主题色 18% 底，用于选中块、标签底 */
   static primaryContainer(accent: string): string {
     return withAlpha(accent, 0.18);
   }
 
-  /** 主题色 10% 底，用于更淡的强调底 */
   static primarySoft(accent: string): string {
     return withAlpha(accent, 0.10);
   }
 
-  /** 输入框/开关底槽：onSurface 6%（Clean） */
-  static get fill(): string {
-    return withAlpha(MoColors.onSurface, 0.06);
-  }
-
-  /** 稍强的填充：chip、次级按钮底（onSurface 12%） */
-  static readonly fillStrong: string = '#1FFFFFFF';
-
-  /** 输入框聚焦边框：primary 50% */
   static focusBorder(accent: string): string {
     return withAlpha(accent, 0.5);
-  }
-
-  /** 分割线：onSurface 6% */
-  static get hairline(): string {
-    return withAlpha(MoColors.onSurface, 0.06);
-  }
-
-  /** 卡片：深色下比底亮一档，半透明压住背景 */
-  static get card(): string {
-    return withAlpha(MoColors.onSurface, 0.05);
-  }
-
-  /** 封面占位 */
-  static get coverPlaceholder(): string {
-    return withAlpha(MoColors.onSurface, 0.08);
   }
 }

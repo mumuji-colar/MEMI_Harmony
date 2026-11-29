@@ -1,5 +1,4 @@
-import { withAlpha } from './MochiColors';
-import { MoColors } from './MochiColors';
+import { withAlpha, MoColors, setDarkMode } from './MochiColors';
 
 /**
  * 风格切换：Material / Clean。
@@ -16,6 +15,7 @@ export enum MochiUiStyle {
 @ObservedV2
 export class MochiStyleState {
   @Trace style: number = MochiUiStyle.Clean;
+  @Trace dark: boolean = true;
 }
 
 export class MochiTheme {
@@ -27,6 +27,15 @@ export class MochiTheme {
 
   get isClean(): boolean {
     return this.state.style === MochiUiStyle.Clean;
+  }
+
+  get isDark(): boolean {
+    return this.state.dark;
+  }
+
+  setDark(v: boolean): void {
+    this.state.dark = v;
+    setDarkMode(v);
   }
 
   setStyle(v: number): void {
@@ -80,11 +89,11 @@ export class MochiTheme {
 
   /* 容器：Clean 用半透明 + 细描边，Material 用实心 tonal 面 + 无描边 */
   cardFill(): string {
-    return this.isClean ? '#0DFFFFFF' : '#1F1D1B';
+    return this.isClean ? MoColors.glassCard : MoColors.solidCard;
   }
 
   cardStroke(): string {
-    return this.isClean ? '#18FFFFFF' : '#00000000';
+    return this.isClean ? MoColors.glassCardStroke : MoColors.solidCardStroke;
   }
 
   cardStrokeWidth(): number {
@@ -101,7 +110,7 @@ export class MochiTheme {
   }
 
   navFill(): string {
-    return this.isClean ? '#00000000' : '#1B1716';
+    return this.isClean ? '#00000000' : MoColors.navSurface;
   }
 
   navBlur(): boolean {

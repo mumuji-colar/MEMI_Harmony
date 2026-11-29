@@ -38,8 +38,6 @@ import { MochiSurface, mochiSquircle } from '../common/MochiShape';
 import { MoColors } from '../common/MochiColors';
 import { theme, MochiUiStyle } from '../common/MochiTheme';
 
-const TEXT_MAIN: string = '#F5EDE8';
-const TEXT_SUB: string = '#A0938B';
 const SPEED_OPTIONS: number[] = [0.5, 1, 1.25, 1.5, 2];
 
 
@@ -668,13 +666,13 @@ struct Index {
         Text(this.tabTitle())
           .fontSize(this.tab === 0 ? 26 : 24)
           .fontWeight(FontWeight.Medium)
-          .fontColor(TEXT_MAIN)
+          .fontColor(MoColors.onSurface)
           .letterSpacing(this.tab === 0 ? 1.5 : 0.4)
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
         Text(this.tabSubtitle())
           .fontSize(11)
-          .fontColor(TEXT_SUB)
+          .fontColor(MoColors.onSurfaceVariant)
           .letterSpacing(0.4)
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
@@ -695,7 +693,7 @@ struct Index {
           } else {
             Text('登录')
               .fontSize(10)
-              .fontColor(TEXT_SUB)
+              .fontColor(MoColors.onSurfaceVariant)
               .height(28)
               .padding({ left: 12, right: 12 })
               .borderRadius(14)
@@ -763,7 +761,7 @@ struct Index {
               .color(settings.accent())
             Text('正在加载推荐…')
               .fontSize(11)
-              .fontColor(TEXT_SUB)
+              .fontColor(MoColors.onSurfaceVariant)
           }
           .width('100%')
           .layoutWeight(1)
@@ -772,7 +770,7 @@ struct Index {
           Column({ space: 10 }) {
             Text('没有拉到推荐歌单')
               .fontSize(12)
-              .fontColor(TEXT_SUB)
+              .fontColor(MoColors.onSurfaceVariant)
             Text('重试')
               .fontSize(11)
               .fontColor(MoColors.onAccent)
@@ -817,7 +815,7 @@ struct Index {
                   .color(settings.accent())
                 Text('正在加载更多…')
                   .fontSize(10)
-                  .fontColor(TEXT_SUB)
+                  .fontColor(MoColors.onSurfaceVariant)
               }
               .width('100%')
               .padding({ top: 14, bottom: 14 })
@@ -856,7 +854,7 @@ struct Index {
         ForEach(EXPLORE_WORDS, (word: string) => {
           Text(word)
             .fontSize(11)
-            .fontColor(TEXT_MAIN)
+            .fontColor(MoColors.onSurface)
             .height(30)
             .padding({ left: 12, right: 12 })
             .borderRadius(15)
@@ -1060,7 +1058,7 @@ struct Index {
 
       Text('MEMI 輕音 · 本地优先的音乐播放器')
         .fontSize(9)
-        .fontColor(TEXT_SUB)
+        .fontColor(MoColors.onSurfaceVariant)
         .width('100%')
         .textAlign(TextAlign.Center)
         .margin({ top: 18, bottom: 12 })
@@ -1082,7 +1080,7 @@ struct Index {
         } else {
           Text('♪')
             .fontSize(16)
-            .fontColor(TEXT_SUB)
+            .fontColor(MoColors.onSurfaceVariant)
             .width(42)
             .height(42)
             .borderRadius(21)
@@ -1092,13 +1090,13 @@ struct Index {
         Column({ space: 3 }) {
           Text(this.auth.loggedIn ? this.auth.nickname : '未登录')
             .fontSize(14)
-            .fontColor(TEXT_MAIN)
+            .fontColor(MoColors.onSurface)
             .maxLines(1)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
             .width('100%')
           Text(this.auth.loggedIn ? this.auth.vipLabel() : '登录后可播会员曲目、解锁更高音质')
             .fontSize(10)
-            .fontColor(TEXT_SUB)
+            .fontColor(MoColors.onSurfaceVariant)
             .maxLines(1)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
             .width('100%')
@@ -1133,7 +1131,7 @@ struct Index {
         .fontColor(settings.accent())
       Text(desc)
         .fontSize(10)
-        .fontColor(TEXT_SUB)
+        .fontColor(MoColors.onSurfaceVariant)
     }
     .width('100%')
     .padding({ left: 4, top: 16, bottom: 7 })
@@ -1155,11 +1153,11 @@ struct Index {
       Column({ space: 2 }) {
         Text(title)
           .fontSize(14)
-          .fontColor(TEXT_MAIN)
+          .fontColor(MoColors.onSurface)
           .width('100%')
         Text(subtitle)
           .fontSize(10)
-          .fontColor(TEXT_SUB)
+          .fontColor(MoColors.onSurfaceVariant)
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
           .width('100%')
@@ -1169,7 +1167,7 @@ struct Index {
 
       Text('›')
         .fontSize(18)
-        .fontColor(TEXT_SUB)
+        .fontColor(MoColors.onSurfaceVariant)
     }
     .width('100%')
     .height(58)
@@ -1236,11 +1234,11 @@ struct Index {
       Column({ space: 3 }) {
         Text(title)
           .fontSize(14)
-          .fontColor(TEXT_MAIN)
+          .fontColor(MoColors.onSurface)
           .width('100%')
         Text(desc)
           .fontSize(10)
-          .fontColor(TEXT_SUB)
+          .fontColor(MoColors.onSurfaceVariant)
           .width('100%')
       }
       .layoutWeight(1)
@@ -1263,11 +1261,11 @@ struct Index {
       Column({ space: 3 }) {
         Text(title)
           .fontSize(14)
-          .fontColor(danger ? '#FF8A8A' : TEXT_MAIN)
+          .fontColor(danger ? '#FF8A8A' : MoColors.onSurface)
           .width('100%')
         Text(desc)
           .fontSize(10)
-          .fontColor(TEXT_SUB)
+          .fontColor(MoColors.onSurfaceVariant)
           .maxLines(2)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
           .width('100%')
@@ -1277,7 +1275,7 @@ struct Index {
 
       Text('›')
         .fontSize(18)
-        .fontColor(TEXT_SUB)
+        .fontColor(MoColors.onSurfaceVariant)
     }
     .width('100%')
     .padding({ top: 12, bottom: 12, left: 14, right: 14 })
@@ -1291,11 +1289,11 @@ struct Index {
     Row() {
       Text(label)
         .fontSize(12)
-        .fontColor(TEXT_SUB)
+        .fontColor(MoColors.onSurfaceVariant)
       Blank()
       Text(value)
         .fontSize(12)
-        .fontColor(TEXT_MAIN)
+        .fontColor(MoColors.onSurface)
     }
     .width('100%')
     .padding({ top: 7, bottom: 7 })
@@ -1311,13 +1309,32 @@ struct Index {
         Column({ space: 10 }) {
           Text('风格')
             .fontSize(14)
-            .fontColor(TEXT_MAIN)
+            .fontColor(MoColors.onSurface)
             .width('100%')
           MochiSegmented({
             items: ['Material', 'Clean'],
             index: this.st.uiStyle === MochiUiStyle.Material ? 0 : 1,
             onSelect: (i: number) => {
               settings.setUiStyle(i);
+            }
+          })
+        }
+        .width('100%')
+        .padding({ top: 12, bottom: 12, left: 14, right: 14 })
+      }
+
+      this.settingsSectionIntro('深浅色', '深色更适合夜里听歌，浅色在白天更清楚')
+      MochiSurface({ radius: theme.card() }) {
+        Column({ space: 10 }) {
+          Text('模式')
+            .fontSize(14)
+            .fontColor(MoColors.onSurface)
+            .width('100%')
+          MochiSegmented({
+            items: ['浅色', '深色'],
+            index: this.st.dark ? 1 : 0,
+            onSelect: (i: number) => {
+              settings.setDark(i === 1);
             }
           })
         }
@@ -1347,7 +1364,7 @@ struct Index {
 
             Text(item.name)
               .fontSize(9)
-              .fontColor(this.st.accentIndex === i ? TEXT_MAIN : TEXT_SUB)
+              .fontColor(this.st.accentIndex === i ? MoColors.onSurface : MoColors.onSurfaceVariant)
           }
           .onClick(() => {
             settings.setAccentIndex(i);
@@ -1383,7 +1400,7 @@ struct Index {
           Column({ space: 10 }) {
             Text('界面缩放')
               .fontSize(14)
-              .fontColor(TEXT_MAIN)
+              .fontColor(MoColors.onSurface)
               .width('100%')
             MochiSegmented({
               items: ['紧凑', '标准', '宽松'],
@@ -1401,7 +1418,7 @@ struct Index {
           Column({ space: 10 }) {
             Text('动效')
               .fontSize(14)
-              .fontColor(TEXT_MAIN)
+              .fontColor(MoColors.onSurface)
               .width('100%')
             MochiSegmented({
               items: ['完整', '精简', '关闭'],
@@ -1418,7 +1435,7 @@ struct Index {
 
           Text('关闭动效后，转场与唱片旋转会立刻完成；省电模式下手感更接近本地播放器')
             .fontSize(9)
-            .fontColor(TEXT_SUB)
+            .fontColor(MoColors.onSurfaceVariant)
             .width('100%')
             .padding({ left: 14, right: 14, bottom: 12 })
         }
@@ -1476,7 +1493,7 @@ struct Index {
 
           Text('启动时生效')
             .fontSize(9)
-            .fontColor(TEXT_SUB)
+            .fontColor(MoColors.onSurfaceVariant)
             .width('100%')
         }
         .width('100%')
@@ -1532,7 +1549,7 @@ struct Index {
 
       Text('导入的歌词存在应用沙箱里，卸载应用会一起清掉')
         .fontSize(9)
-        .fontColor(TEXT_SUB)
+        .fontColor(MoColors.onSurfaceVariant)
         .width('100%')
         .padding({ left: 4, top: 8 })
     }
@@ -1546,7 +1563,7 @@ struct Index {
   sortModeChip(label: string, mode: number) {
     Text(label)
       .fontSize(11)
-      .fontColor(this.st.sortMode === mode ? '#241C18' : TEXT_SUB)
+      .fontColor(this.st.sortMode === mode ? '#241C18' : MoColors.onSurfaceVariant)
       .height(30)
       .layoutWeight(1)
       .borderRadius(theme.chip())
@@ -1566,7 +1583,7 @@ struct Index {
           Row({ space: 6 }) {
             Text('默认排序')
               .fontSize(14)
-              .fontColor(TEXT_MAIN)
+              .fontColor(MoColors.onSurface)
               .layoutWeight(1)
             this.sortModeChip('标题', 0)
             this.sortModeChip('艺术家', 1)
@@ -1600,18 +1617,18 @@ struct Index {
             Column({ space: 2 }) {
               Text('下载管理')
                 .fontSize(14)
-                .fontColor(TEXT_MAIN)
+                .fontColor(MoColors.onSurface)
                 .width('100%')
               Text(`${this.dl.doneSongs.length} 首 · ${formatBytes(this.dl.totalBytes)}`)
                 .fontSize(10)
-                .fontColor(TEXT_SUB)
+                .fontColor(MoColors.onSurfaceVariant)
                 .width('100%')
             }
             .layoutWeight(1)
             .alignItems(HorizontalAlign.Start)
             Text('›')
               .fontSize(18)
-              .fontColor(TEXT_SUB)
+              .fontColor(MoColors.onSurfaceVariant)
           }
           .width('100%')
           .height(58)
@@ -1650,19 +1667,19 @@ struct Index {
             Image($r('app.media.ic_note'))
               .width(18)
               .height(18)
-              .fillColor(TEXT_SUB)
+              .fillColor(MoColors.onSurfaceVariant)
               .margin(12)
           }
           Column({ space: 3 }) {
             Text(this.auth.loggedIn ? this.auth.nickname : '未登录')
               .fontSize(14)
-              .fontColor(TEXT_MAIN)
+              .fontColor(MoColors.onSurface)
               .maxLines(1)
               .textOverflow({ overflow: TextOverflow.Ellipsis })
               .width('100%')
             Text(this.auth.loggedIn ? this.auth.vipLabel() : '登录后可播会员曲目、解锁更高音质')
               .fontSize(10)
-              .fontColor(TEXT_SUB)
+              .fontColor(MoColors.onSurfaceVariant)
               .maxLines(1)
               .textOverflow({ overflow: TextOverflow.Ellipsis })
               .width('100%')
@@ -1696,7 +1713,7 @@ struct Index {
           Row() {
             Text('在线音质')
               .fontSize(14)
-              .fontColor(TEXT_MAIN)
+              .fontColor(MoColors.onSurface)
             Blank()
             Text(settings.onlineQualityLabel())
               .fontSize(11)
@@ -1715,7 +1732,7 @@ struct Index {
 
           Text('非会员选择无损会自动降档到 320k')
             .fontSize(9)
-            .fontColor(TEXT_SUB)
+            .fontColor(MoColors.onSurfaceVariant)
             .width('100%')
         }
         .width('100%')
@@ -1772,7 +1789,7 @@ struct Index {
 
       Text('内容来自网易云音乐公开接口，仅用于个人试听。')
         .fontSize(9)
-        .fontColor(TEXT_SUB)
+        .fontColor(MoColors.onSurfaceVariant)
         .width('100%')
         .textAlign(TextAlign.Center)
         .margin({ top: 18, bottom: 8 })
@@ -1820,7 +1837,7 @@ struct Index {
 
       Text('缓存里主要是封面解码的中间文件，清掉后下次加载会重新生成，不影响播放。')
         .fontSize(9)
-        .fontColor(TEXT_SUB)
+        .fontColor(MoColors.onSurfaceVariant)
         .width('100%')
         .padding({ left: 4, top: 10 })
     }
@@ -1865,7 +1882,7 @@ struct Index {
 
       Text('备份不含音频文件。换设备后先把曲库导入一遍，歌单里的路径会自动接上。')
         .fontSize(9)
-        .fontColor(TEXT_SUB)
+        .fontColor(MoColors.onSurfaceVariant)
         .width('100%')
         .padding({ left: 4, top: 12 })
     }
@@ -1988,7 +2005,8 @@ struct Index {
   private chromeBg(): string {
     const alpha = Math.round(255 * (1 - this.st.chromeGlass / 100 * 0.7));
     const h = alpha.toString(16).toUpperCase();
-    return `#${h.length < 2 ? '0' + h : h}38322E`;
+    const aa = h.length < 2 ? '0' + h : h;
+    return `#${aa}${MoColors.navTint.substring(1)}`;
   }
 
   private librarySummary(): string {
@@ -2012,7 +2030,7 @@ struct Index {
   speedChip(v: number) {
     Text(`${v}x`)
       .fontSize(11)
-      .fontColor(Math.abs(this.st.defaultSpeed - v) < 0.01 ? '#241C18' : TEXT_SUB)
+      .fontColor(Math.abs(this.st.defaultSpeed - v) < 0.01 ? '#241C18' : MoColors.onSurfaceVariant)
       .height(28)
       .layoutWeight(1)
       .borderRadius(theme.chip())
@@ -2034,13 +2052,13 @@ struct Index {
           Text('隐私与数据')
             .fontSize(18)
             .fontWeight(FontWeight.Medium)
-            .fontColor(TEXT_MAIN)
+            .fontColor(MoColors.onSurface)
             .width('100%')
 
           Text(PRIVACY_INTRO)
             .fontSize(12)
             .lineHeight(20)
-            .fontColor(TEXT_SUB)
+            .fontColor(MoColors.onSurfaceVariant)
             .width('100%')
 
           Column({ space: 3 }) {
@@ -2071,7 +2089,7 @@ struct Index {
           Row({ space: 10 }) {
             Text('暂不')
               .fontSize(14)
-              .fontColor(TEXT_SUB)
+              .fontColor(MoColors.onSurfaceVariant)
               .height(44)
               .layoutWeight(1)
               .textAlign(TextAlign.Center)
@@ -2113,13 +2131,13 @@ struct Index {
   privacyTextPage() {
     Column() {
       Row({ space: 6 }) {
-        this.topIcon($r('app.media.ic_nav_back'), TEXT_MAIN, () => {
+        this.topIcon($r('app.media.ic_nav_back'), MoColors.onSurface, () => {
           this.showPrivacyText = false;
         })
         Text('隐私政策')
           .fontSize(16)
           .fontWeight(FontWeight.Medium)
-          .fontColor(TEXT_MAIN)
+          .fontColor(MoColors.onSurface)
         Blank()
       }
       .width('100%')
@@ -2130,7 +2148,7 @@ struct Index {
         Column({ space: 16 }) {
           Text(`更新日期：${PRIVACY_UPDATED}`)
             .fontSize(10)
-            .fontColor(TEXT_SUB)
+            .fontColor(MoColors.onSurfaceVariant)
             .width('100%')
 
           ForEach(PRIVACY_SECTIONS, (sec: PrivacySection) => {
@@ -2138,13 +2156,13 @@ struct Index {
               Text(sec.heading)
                 .fontSize(14)
                 .fontWeight(FontWeight.Medium)
-                .fontColor(TEXT_MAIN)
+                .fontColor(MoColors.onSurface)
                 .width('100%')
               ForEach(sec.paragraphs, (p: string, i: number) => {
                 Text(p)
                   .fontSize(12)
                   .lineHeight(21)
-                  .fontColor(TEXT_SUB)
+                  .fontColor(MoColors.onSurfaceVariant)
                   .width('100%')
               }, (p: string, i: number) => `${sec.heading}_${i}`)
             }
@@ -2172,11 +2190,11 @@ struct Index {
       Row() {
         Text('页签与播放器通透度')
           .fontSize(14)
-          .fontColor(TEXT_MAIN)
+          .fontColor(MoColors.onSurface)
           .layoutWeight(1)
         Text(this.st.chromeGlass <= 0 ? '实心' : `${Math.round(this.st.chromeGlass)}%`)
           .fontSize(11)
-          .fontColor(TEXT_SUB)
+          .fontColor(MoColors.onSurfaceVariant)
       }
       .width('100%')
 
@@ -2203,11 +2221,11 @@ struct Index {
       Row() {
         Text('歌词正文字号')
           .fontSize(14)
-          .fontColor(TEXT_MAIN)
+          .fontColor(MoColors.onSurface)
           .layoutWeight(1)
         Text(`${Math.round(this.st.lyricScale * 100)}%`)
           .fontSize(11)
-          .fontColor(TEXT_SUB)
+          .fontColor(MoColors.onSurfaceVariant)
       }
       .width('100%')
 
@@ -2234,11 +2252,11 @@ struct Index {
       Row() {
         Text('翻译字号')
           .fontSize(14)
-          .fontColor(TEXT_MAIN)
+          .fontColor(MoColors.onSurface)
           .layoutWeight(1)
         Text(`${Math.round(this.st.transScale * 100)}%`)
           .fontSize(11)
-          .fontColor(TEXT_SUB)
+          .fontColor(MoColors.onSurfaceVariant)
       }
       .width('100%')
 
@@ -2262,7 +2280,7 @@ struct Index {
   uiScaleChip(label: string, value: number) {
     Text(label)
       .fontSize(11)
-      .fontColor(Math.abs(this.st.uiScale - value) < 0.02 ? '#241C18' : TEXT_SUB)
+      .fontColor(Math.abs(this.st.uiScale - value) < 0.02 ? '#241C18' : MoColors.onSurfaceVariant)
       .height(28)
       .padding({ left: 12, right: 12 })
       .borderRadius(theme.chip())
@@ -2277,7 +2295,7 @@ struct Index {
   motionChip(label: string, level: number) {
     Text(label)
       .fontSize(11)
-      .fontColor(this.st.motionLevel === level ? '#241C18' : TEXT_SUB)
+      .fontColor(this.st.motionLevel === level ? '#241C18' : MoColors.onSurfaceVariant)
       .height(28)
       .padding({ left: 12, right: 12 })
       .borderRadius(theme.chip())
@@ -2308,7 +2326,7 @@ struct Index {
       Row() {
         Text(`共 ${this.playlistsState.lists.length} 个歌单`)
           .fontSize(11)
-          .fontColor(TEXT_SUB)
+          .fontColor(MoColors.onSurfaceVariant)
         Blank()
         Text('＋ 新建歌单')
           .fontSize(11)
@@ -2328,10 +2346,10 @@ struct Index {
         Column({ space: 8 }) {
           Text('还没有歌单')
             .fontSize(13)
-            .fontColor(TEXT_SUB)
+            .fontColor(MoColors.onSurfaceVariant)
           Text('点右上角新建，再到「歌曲」里长按加入')
             .fontSize(10)
-            .fontColor(TEXT_SUB)
+            .fontColor(MoColors.onSurfaceVariant)
             .textAlign(TextAlign.Center)
         }
         .width('100%')
@@ -2350,13 +2368,13 @@ struct Index {
                 Column({ space: 4 }) {
                   Text(list.name)
                     .fontSize(14)
-                    .fontColor(TEXT_MAIN)
+                    .fontColor(MoColors.onSurface)
                     .maxLines(1)
                     .textOverflow({ overflow: TextOverflow.Ellipsis })
                     .width('100%')
                   Text(`${list.paths.length} 首`)
                     .fontSize(10)
-                    .fontColor(TEXT_SUB)
+                    .fontColor(MoColors.onSurfaceVariant)
                     .width('100%')
                 }
                 .layoutWeight(1)
@@ -2364,7 +2382,7 @@ struct Index {
 
                 Text('›')
                   .fontSize(18)
-                  .fontColor(TEXT_SUB)
+                  .fontColor(MoColors.onSurfaceVariant)
               }
               .width('100%')
               .padding({ top: 10, bottom: 10, left: 6, right: 6 })
@@ -2404,7 +2422,7 @@ struct Index {
           })
         Text(this.currentPlaylistName())
           .fontSize(11)
-          .fontColor(TEXT_SUB)
+          .fontColor(MoColors.onSurfaceVariant)
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
           .layoutWeight(1)
@@ -2425,10 +2443,10 @@ struct Index {
         Column({ space: 8 }) {
           Text('歌单是空的')
             .fontSize(13)
-            .fontColor(TEXT_SUB)
+            .fontColor(MoColors.onSurfaceVariant)
           Text('到「歌曲」里长按一首歌，选「加入歌单」')
             .fontSize(10)
-            .fontColor(TEXT_SUB)
+            .fontColor(MoColors.onSurfaceVariant)
             .textAlign(TextAlign.Center)
         }
         .width('100%')
@@ -2449,15 +2467,15 @@ struct Index {
         Column({ space: 14 }) {
           Text('新建歌单')
             .fontSize(15)
-            .fontColor(TEXT_MAIN)
+            .fontColor(MoColors.onSurface)
           TextInput({ placeholder: '歌单名称' })
-            .placeholderColor(TEXT_SUB)
+            .placeholderColor(MoColors.onSurfaceVariant)
             .placeholderFont({ size: 12 })
-            .fontColor(TEXT_MAIN)
+            .fontColor(MoColors.onSurface)
             .fontSize(13)
             .height(44)
             .backgroundColor(MoColors.fillStrong)
-            .borderRadius(theme.chip())
+            .borderRadius(12)
             .caretColor(settings.accent())
             .borderWidth(1)
             .borderColor(this.focusField === 'name' ? MoColors.focusBorder(settings.accent()) : Color.Transparent)
@@ -2473,7 +2491,7 @@ struct Index {
           Row({ space: 10 }) {
             Button('取消')
               .fontSize(13)
-              .fontColor(TEXT_SUB)
+              .fontColor(MoColors.onSurfaceVariant)
               .backgroundColor(MoColors.fillStrong)
               .height(42)
               .layoutWeight(1)
@@ -2515,11 +2533,11 @@ struct Index {
           Row() {
             Text('加入歌单')
               .fontSize(15)
-              .fontColor(TEXT_MAIN)
+              .fontColor(MoColors.onSurface)
             Blank()
             Text('✕')
               .fontSize(15)
-              .fontColor(TEXT_SUB)
+              .fontColor(MoColors.onSurfaceVariant)
               .width(36)
               .height(36)
               .textAlign(TextAlign.Center)
@@ -2536,13 +2554,13 @@ struct Index {
                 Row({ space: 10 }) {
                   Text(list.name)
                     .fontSize(13)
-                    .fontColor(TEXT_MAIN)
+                    .fontColor(MoColors.onSurface)
                     .maxLines(1)
                     .textOverflow({ overflow: TextOverflow.Ellipsis })
                     .layoutWeight(1)
                   Text(`${list.paths.length} 首`)
                     .fontSize(10)
-                    .fontColor(TEXT_SUB)
+                    .fontColor(MoColors.onSurfaceVariant)
                 }
                 .width('100%')
                 .padding({ top: 12, bottom: 12, left: 4, right: 4 })
@@ -2586,9 +2604,9 @@ struct Index {
   searchRow() {
     Row({ space: 10 }) {
       TextInput({ placeholder: '搜索歌曲、艺术家、专辑' })
-        .placeholderColor(TEXT_SUB)
+        .placeholderColor(MoColors.onSurfaceVariant)
         .placeholderFont({ size: 12 })
-        .fontColor(TEXT_MAIN)
+        .fontColor(MoColors.onSurface)
         .fontSize(13)
         .height(40)
         .layoutWeight(1)
@@ -2643,10 +2661,10 @@ struct Index {
       Text(label)
         .fontSize(13)
         .fontWeight(this.libSection === section ? FontWeight.Medium : FontWeight.Normal)
-        .fontColor(this.libSection === section ? settings.accent() : TEXT_MAIN)
+        .fontColor(this.libSection === section ? settings.accent() : MoColors.onSurface)
       Text(count)
         .fontSize(10)
-        .fontColor(this.libSection === section ? settings.accent() : TEXT_SUB)
+        .fontColor(this.libSection === section ? settings.accent() : MoColors.onSurfaceVariant)
     }
     .layoutWeight(1)
     .height(42)
@@ -2700,7 +2718,7 @@ struct Index {
   favChip(label: string, tab: number) {
     Text(label)
       .fontSize(11)
-      .fontColor(this.favTab === tab ? settings.accent() : TEXT_SUB)
+      .fontColor(this.favTab === tab ? settings.accent() : MoColors.onSurfaceVariant)
       .fontWeight(this.favTab === tab ? FontWeight.Medium : FontWeight.Normal)
       .textAlign(TextAlign.Center)
       .height(30)
@@ -2719,7 +2737,7 @@ struct Index {
   dlChip(label: string, tab: number) {
     Text(label)
       .fontSize(11)
-      .fontColor(this.dlTab === tab ? settings.accent() : TEXT_SUB)
+      .fontColor(this.dlTab === tab ? settings.accent() : MoColors.onSurfaceVariant)
       .fontWeight(this.dlTab === tab ? FontWeight.Medium : FontWeight.Normal)
       .textAlign(TextAlign.Center)
       .height(30)
@@ -2737,7 +2755,7 @@ struct Index {
   segmentChip(label: string, mode: number) {
     Text(label)
       .fontSize(11)
-      .fontColor(this.viewMode === mode ? settings.accent() : TEXT_SUB)
+      .fontColor(this.viewMode === mode ? settings.accent() : MoColors.onSurfaceVariant)
       .fontWeight(this.viewMode === mode ? FontWeight.Medium : FontWeight.Normal)
       .textAlign(TextAlign.Center)
       .height(30)
@@ -2761,7 +2779,7 @@ struct Index {
       Row() {
         Text('播放统计')
           .fontSize(12)
-          .fontColor(TEXT_SUB)
+          .fontColor(MoColors.onSurfaceVariant)
         Blank()
         Text('清空历史')
           .fontSize(10)
@@ -2780,10 +2798,10 @@ struct Index {
         Column({ space: 8 }) {
           Text('还没有播放记录')
             .fontSize(13)
-            .fontColor(TEXT_SUB)
+            .fontColor(MoColors.onSurfaceVariant)
           Text('每首歌起播时会记一次，统计由此而来')
             .fontSize(10)
-            .fontColor(TEXT_SUB)
+            .fontColor(MoColors.onSurfaceVariant)
         }
         .width('100%')
         .padding({ top: 60, bottom: 60 })
@@ -2804,14 +2822,14 @@ struct Index {
           Column({ space: 10 }) {
             Text('最近 7 天')
               .fontSize(11)
-              .fontColor(TEXT_SUB)
+              .fontColor(MoColors.onSurfaceVariant)
               .width('100%')
             Row({ space: 8 }) {
               ForEach(this.statsState.days, (day: StatsDayItem) => {
                 Column({ space: 6 }) {
                   Text(`${day.count}`)
                     .fontSize(9)
-                    .fontColor(day.count > 0 ? TEXT_MAIN : TEXT_SUB)
+                    .fontColor(day.count > 0 ? MoColors.onSurface : MoColors.onSurfaceVariant)
                   Stack({ alignContent: Alignment.Bottom }) {
                     Column().width('100%').height(86).borderRadius(6).backgroundColor('#08FFFFFF')
                     Column().width('100%').height(this.barHeight(day.count)).borderRadius(6)
@@ -2819,7 +2837,7 @@ struct Index {
                   }
                   .width('100%')
                   .height(86)
-                  Text(day.label).fontSize(8).fontColor(TEXT_SUB)
+                  Text(day.label).fontSize(8).fontColor(MoColors.onSurfaceVariant)
                 }
                 .layoutWeight(1)
               }, (day: StatsDayItem) => day.label)
@@ -2835,11 +2853,11 @@ struct Index {
             Row() {
               Text('最常听')
                 .fontSize(11)
-                .fontColor(TEXT_SUB)
+                .fontColor(MoColors.onSurfaceVariant)
               Blank()
               Text('次数')
                 .fontSize(9)
-                .fontColor(TEXT_SUB)
+                .fontColor(MoColors.onSurfaceVariant)
             }
             .width('100%')
             .padding({ left: 14, right: 14, top: 12, bottom: 4 })
@@ -2858,7 +2876,7 @@ struct Index {
 
         Text('收听时长为「次数 × 曲目时长」的估算值，快进和切歌会让它比真实值偏长')
           .fontSize(9)
-          .fontColor(TEXT_SUB)
+          .fontColor(MoColors.onSurfaceVariant)
           .width('100%')
           .textAlign(TextAlign.Center)
           .margin({ bottom: 8 })
@@ -2874,9 +2892,9 @@ struct Index {
   onlineSearchRow() {
     Row({ space: 8 }) {
       TextInput({ text: this.online.keyword, placeholder: '搜索网易云：歌名、歌手、歌单' })
-        .placeholderColor(TEXT_SUB)
+        .placeholderColor(MoColors.onSurfaceVariant)
         .placeholderFont({ size: 12 })
-        .fontColor(TEXT_MAIN)
+        .fontColor(MoColors.onSurface)
         .fontSize(13)
         .height(40)
         .layoutWeight(1)
@@ -2903,7 +2921,7 @@ struct Index {
       if (this.online.hasSearched) {
         Text('清除')
           .fontSize(11)
-          .fontColor(TEXT_SUB)
+          .fontColor(MoColors.onSurfaceVariant)
           .height(40)
           .padding({ left: 12, right: 12 })
           .textAlign(TextAlign.Center)
@@ -2958,7 +2976,7 @@ struct Index {
   onlineTabChip(label: string, tab: number) {
     Text(label)
       .fontSize(11)
-      .fontColor(this.online.tab === tab ? settings.accent() : TEXT_SUB)
+      .fontColor(this.online.tab === tab ? settings.accent() : MoColors.onSurfaceVariant)
       .height(28)
       .padding({ left: 14, right: 14 })
       .borderRadius(theme.chip())
@@ -3015,7 +3033,7 @@ struct Index {
         .color(settings.accent())
       Text(text)
         .fontSize(11)
-        .fontColor(TEXT_SUB)
+        .fontColor(MoColors.onSurfaceVariant)
     }
     .width('100%')
     .layoutWeight(1)
@@ -3027,11 +3045,11 @@ struct Index {
     Column({ space: 10 }) {
       Text(text)
         .fontSize(12)
-        .fontColor(TEXT_SUB)
+        .fontColor(MoColors.onSurfaceVariant)
         .textAlign(TextAlign.Center)
       Text('换个关键词试试，或检查网络')
         .fontSize(10)
-        .fontColor(TEXT_SUB)
+        .fontColor(MoColors.onSurfaceVariant)
     }
     .width('100%')
     .layoutWeight(1)
@@ -3046,7 +3064,7 @@ struct Index {
       Column({ space: 12 }) {
         Text(this.online.homeMessage.length > 0 ? this.online.homeMessage : '暂时没有拉到内容')
           .fontSize(12)
-          .fontColor(TEXT_SUB)
+          .fontColor(MoColors.onSurfaceVariant)
           .textAlign(TextAlign.Center)
         Text('重试')
           .fontSize(11)
@@ -3074,7 +3092,7 @@ struct Index {
                 .color(settings.accent())
               Text('正在加载推荐…')
                 .fontSize(11)
-                .fontColor(TEXT_SUB)
+                .fontColor(MoColors.onSurfaceVariant)
             }
             .width('100%')
             .padding({ top: 20, bottom: 20 })
@@ -3140,7 +3158,7 @@ struct Index {
 
           Text('内容来自网易云音乐公开接口，仅用于个人试听')
             .fontSize(9)
-            .fontColor(TEXT_SUB)
+            .fontColor(MoColors.onSurfaceVariant)
             .width('100%')
             .textAlign(TextAlign.Center)
             .margin({ top: 18, bottom: 10 })
@@ -3178,7 +3196,7 @@ struct Index {
     Row({ space: 10 }) {
       Text(`${index + 1}`)
         .fontSize(11)
-        .fontColor(this.isCurrent(song) ? settings.accent() : TEXT_SUB)
+        .fontColor(this.isCurrent(song) ? settings.accent() : MoColors.onSurfaceVariant)
         .width(16)
         .textAlign(TextAlign.Center)
 
@@ -3187,13 +3205,13 @@ struct Index {
       Column({ space: 3 }) {
         Text(song.title)
           .fontSize(this.isWide ? 15 : 14)
-          .fontColor(this.isCurrent(song) ? settings.accent() : TEXT_MAIN)
+          .fontColor(this.isCurrent(song) ? settings.accent() : MoColors.onSurface)
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
           .width('100%')
         Text(song.artist.length > 0 ? song.artist : '未知艺术家')
           .fontSize(this.isWide ? 11 : 10)
-          .fontColor(TEXT_SUB)
+          .fontColor(MoColors.onSurfaceVariant)
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
           .width('100%')
@@ -3203,7 +3221,7 @@ struct Index {
 
       Text('⋯')
         .fontSize(18)
-        .fontColor(TEXT_SUB)
+        .fontColor(MoColors.onSurfaceVariant)
         .width(34)
         .height(34)
         .textAlign(TextAlign.Center)
@@ -3289,7 +3307,7 @@ struct Index {
         .fontSize(11)
         .lineHeight(16)
         .height(32)
-        .fontColor(TEXT_MAIN)
+        .fontColor(MoColors.onSurface)
         .maxLines(2)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
         .width('100%')
@@ -3335,14 +3353,14 @@ struct Index {
           Image(p.coverUrl)
             .width(124)
             .height(124)
-            .borderRadius(theme.chip())
+            .borderRadius(14)
             .objectFit(ImageFit.Cover)
             .draggable(false)
         } else {
           Column()
             .width(124)
             .height(124)
-            .borderRadius(theme.chip())
+            .borderRadius(14)
             .backgroundColor(MoColors.fillStrong)
         }
         Text(this.countText(p.playCount))
@@ -3358,7 +3376,7 @@ struct Index {
 
       Text(p.name)
         .fontSize(11)
-        .fontColor(TEXT_MAIN)
+        .fontColor(MoColors.onSurface)
         .maxLines(1)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
         .width(124)
@@ -3390,13 +3408,13 @@ struct Index {
       Column({ space: 4 }) {
         Text(p.name)
           .fontSize(13)
-          .fontColor(TEXT_MAIN)
+          .fontColor(MoColors.onSurface)
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
           .width('100%')
         Text(this.onlinePlaylistSub(p, isPlaylist))
           .fontSize(10)
-          .fontColor(TEXT_SUB)
+          .fontColor(MoColors.onSurfaceVariant)
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
           .width('100%')
@@ -3406,7 +3424,7 @@ struct Index {
 
       Text('›')
         .fontSize(18)
-        .fontColor(TEXT_SUB)
+        .fontColor(MoColors.onSurfaceVariant)
     }
     .width('100%')
     .padding({ top: 8, bottom: 8, left: 4, right: 8 })
@@ -3440,7 +3458,7 @@ struct Index {
         Column() {
           Text(`${index + 1}`)
             .fontSize(11)
-            .fontColor(this.isCurrent(song) ? settings.accent() : TEXT_SUB)
+            .fontColor(this.isCurrent(song) ? settings.accent() : MoColors.onSurfaceVariant)
         }
         .width(44)
         .height(44)
@@ -3452,13 +3470,13 @@ struct Index {
       Column({ space: 3 }) {
         Text(song.title)
           .fontSize(14)
-          .fontColor(this.isCurrent(song) ? settings.accent() : TEXT_MAIN)
+          .fontColor(this.isCurrent(song) ? settings.accent() : MoColors.onSurface)
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
           .width('100%')
         Text(this.subtitle(song))
           .fontSize(10)
-          .fontColor(TEXT_SUB)
+          .fontColor(MoColors.onSurfaceVariant)
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
           .width('100%')
@@ -3483,7 +3501,7 @@ struct Index {
       } else {
         Text(formatTime(song.durationMs))
           .fontSize(10)
-          .fontColor(TEXT_SUB)
+          .fontColor(MoColors.onSurfaceVariant)
       }
     }
     .width('100%')
@@ -3534,28 +3552,28 @@ struct Index {
           Image(this.online.detailCover)
             .width(84)
             .height(84)
-            .borderRadius(theme.chip())
+            .borderRadius(14)
             .objectFit(ImageFit.Cover)
             .draggable(false)
         }
         Column({ space: 5 }) {
           Text(this.online.detailTitle)
             .fontSize(15)
-            .fontColor(TEXT_MAIN)
+            .fontColor(MoColors.onSurface)
             .maxLines(2)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
             .width('100%')
           if (this.online.detailDesc.length > 0) {
             Text(this.online.detailDesc)
               .fontSize(10)
-              .fontColor(TEXT_SUB)
+              .fontColor(MoColors.onSurfaceVariant)
               .maxLines(2)
               .textOverflow({ overflow: TextOverflow.Ellipsis })
               .width('100%')
           }
           Text(`${this.online.detailSongs.length} 首`)
             .fontSize(10)
-            .fontColor(TEXT_SUB)
+            .fontColor(MoColors.onSurfaceVariant)
             .width('100%')
         }
         .layoutWeight(1)
@@ -3610,10 +3628,10 @@ struct Index {
           Column({ space: 3 }) {
             Text(`已下载 ${this.dl.doneSongs.length} 首`)
               .fontSize(14)
-              .fontColor(TEXT_MAIN)
+              .fontColor(MoColors.onSurface)
             Text(this.downloadSummary())
               .fontSize(10)
-              .fontColor(TEXT_SUB)
+              .fontColor(MoColors.onSurfaceVariant)
               .maxLines(1)
               .textOverflow({ overflow: TextOverflow.Ellipsis })
               .width('100%')
@@ -3638,7 +3656,7 @@ struct Index {
       if (this.dl.message.length > 0) {
         Text(this.dl.message)
           .fontSize(10)
-          .fontColor(TEXT_SUB)
+          .fontColor(MoColors.onSurfaceVariant)
           .width('100%')
       }
 
@@ -3647,13 +3665,13 @@ struct Index {
           Image($r('app.media.ic_note'))
             .width(28)
             .height(28)
-            .fillColor(TEXT_SUB)
+            .fillColor(MoColors.onSurfaceVariant)
           Text(this.dlTab === 0 ? '还没有下载完成的歌曲' : '没有正在下载的任务')
             .fontSize(13)
-            .fontColor(TEXT_MAIN)
+            .fontColor(MoColors.onSurface)
           Text('去「首页」或「探索」长按歌曲，选「下载」')
             .fontSize(10)
-            .fontColor(TEXT_SUB)
+            .fontColor(MoColors.onSurfaceVariant)
         }
         .width('100%')
         .layoutWeight(1)
@@ -3677,7 +3695,7 @@ struct Index {
         Row({ space: 8 }) {
           Text('文件保存在应用沙箱，卸载应用会一起删除')
             .fontSize(9)
-            .fontColor(TEXT_SUB)
+            .fontColor(MoColors.onSurfaceVariant)
             .layoutWeight(1)
           Text('清空已完成')
             .fontSize(9)
@@ -3710,7 +3728,7 @@ struct Index {
           Column() {
             Text('♪')
               .fontSize(14)
-              .fontColor(TEXT_SUB)
+              .fontColor(MoColors.onSurfaceVariant)
           }
           .width(44)
           .height(44)
@@ -3722,13 +3740,13 @@ struct Index {
         Column({ space: 3 }) {
           Text(t.title)
             .fontSize(13)
-            .fontColor(TEXT_MAIN)
+            .fontColor(MoColors.onSurface)
             .maxLines(1)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
             .width('100%')
           Text(`${t.artist}${t.quality.length > 0 ? ` · ${t.quality}` : ''}`)
             .fontSize(9)
-            .fontColor(TEXT_SUB)
+            .fontColor(MoColors.onSurfaceVariant)
             .maxLines(1)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
             .width('100%')
@@ -3757,14 +3775,14 @@ struct Index {
             .backgroundColor(MoColors.fillStrong)
           Text(`${Math.round(t.progress() * 100)}%`)
             .fontSize(9)
-            .fontColor(TEXT_SUB)
+            .fontColor(MoColors.onSurfaceVariant)
         }
         .width('100%')
 
         Row({ space: 8 }) {
           Text(`${formatBytes(t.downloadedBytes)}${t.totalBytes > 0 ? ` / ${formatBytes(t.totalBytes)}` : ''}`)
             .fontSize(9)
-            .fontColor(TEXT_SUB)
+            .fontColor(MoColors.onSurfaceVariant)
             .layoutWeight(1)
           if (t.status === DownloadStatus.DOWNLOADING) {
             this.downloadChip('暂停', false, () => {
@@ -3785,7 +3803,7 @@ struct Index {
         Row({ space: 8 }) {
           Text(`${formatBytes(t.totalBytes)} · ${formatTime(t.durationMs)}`)
             .fontSize(9)
-            .fontColor(TEXT_SUB)
+            .fontColor(MoColors.onSurfaceVariant)
             .layoutWeight(1)
           this.downloadChip('播放', false, () => {
             this.playDownload(t);
@@ -3856,7 +3874,7 @@ struct Index {
     if (t.status === DownloadStatus.FAILED) {
       return '#FF6B6B';
     }
-    return TEXT_SUB;
+    return MoColors.onSurfaceVariant;
   }
 
   private playDownload(t: DownloadTask): void {
@@ -3911,7 +3929,7 @@ struct Index {
   artistTabChip(label: string, tab: number) {
     Text(label)
       .fontSize(11)
-      .fontColor(this.artistSt.tab === tab ? settings.accent() : TEXT_SUB)
+      .fontColor(this.artistSt.tab === tab ? settings.accent() : MoColors.onSurfaceVariant)
       .height(30)
       .layoutWeight(1)
       .borderRadius(theme.chip())
@@ -3930,7 +3948,7 @@ struct Index {
       Row() {
         Text('‹')
           .fontSize(26)
-          .fontColor(TEXT_SUB)
+          .fontColor(MoColors.onSurfaceVariant)
           .width(44)
           .height(40)
           .textAlign(TextAlign.Center)
@@ -3940,7 +3958,7 @@ struct Index {
         Blank()
         Text('歌手')
           .fontSize(14)
-          .fontColor(TEXT_MAIN)
+          .fontColor(MoColors.onSurface)
           .letterSpacing(1)
         Blank()
         Row()
@@ -3966,7 +3984,7 @@ struct Index {
                 Column() {
                   Text(this.artistSt.name.length > 0 ? this.artistSt.name.charAt(0) : '♪')
                     .fontSize(24)
-                    .fontColor(TEXT_SUB)
+                    .fontColor(MoColors.onSurfaceVariant)
                 }
                 .width(72)
                 .height(72)
@@ -3977,21 +3995,21 @@ struct Index {
               Column({ space: 5 }) {
                 Text(this.artistSt.name)
                   .fontSize(19)
-                  .fontColor(TEXT_MAIN)
+                  .fontColor(MoColors.onSurface)
                   .maxLines(1)
                   .textOverflow({ overflow: TextOverflow.Ellipsis })
                   .width('100%')
                 if (this.artistSt.alias.length > 0) {
                   Text(this.artistSt.alias)
                     .fontSize(10)
-                    .fontColor(TEXT_SUB)
+                    .fontColor(MoColors.onSurfaceVariant)
                     .maxLines(1)
                     .textOverflow({ overflow: TextOverflow.Ellipsis })
                     .width('100%')
                 }
                 Text(`${this.artistSt.songCount} 首单曲 · ${this.artistSt.albumCount} 张专辑 · ${this.artistSt.mvCount} 个 MV`)
                   .fontSize(9)
-                  .fontColor(TEXT_SUB)
+                  .fontColor(MoColors.onSurfaceVariant)
                   .width('100%')
               }
               .layoutWeight(1)
@@ -4005,7 +4023,7 @@ struct Index {
                 Column({ space: 4 }) {
                   Text(this.artistSt.brief)
                     .fontSize(10)
-                    .fontColor(TEXT_SUB)
+                    .fontColor(MoColors.onSurfaceVariant)
                     .lineHeight(16)
                     .maxLines(this.briefOpen ? 30 : 3)
                     .textOverflow({ overflow: TextOverflow.Ellipsis })
@@ -4071,7 +4089,7 @@ struct Index {
 
             Text('资料与作品来自网易云音乐公开接口')
               .fontSize(9)
-              .fontColor(TEXT_SUB)
+              .fontColor(MoColors.onSurfaceVariant)
               .width('100%')
               .textAlign(TextAlign.Center)
               .margin({ top: 4, bottom: 20 })
@@ -4114,13 +4132,13 @@ struct Index {
       Column({ space: 4 }) {
         Text(p.name)
           .fontSize(13)
-          .fontColor(TEXT_MAIN)
+          .fontColor(MoColors.onSurface)
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
           .width('100%')
         Text(`${p.year.length > 0 ? `${p.year} · ` : ''}${p.trackCount} 首`)
           .fontSize(10)
-          .fontColor(TEXT_SUB)
+          .fontColor(MoColors.onSurfaceVariant)
           .maxLines(1)
           .width('100%')
       }
@@ -4128,7 +4146,7 @@ struct Index {
       .alignItems(HorizontalAlign.Start)
       Text('›')
         .fontSize(18)
-        .fontColor(TEXT_SUB)
+        .fontColor(MoColors.onSurfaceVariant)
     }
     .width('100%')
     .padding({ top: 8, bottom: 8, left: 2, right: 6 })
@@ -4172,19 +4190,19 @@ struct Index {
       Column({ space: 5 }) {
         Text(m.name)
           .fontSize(13)
-          .fontColor(TEXT_MAIN)
+          .fontColor(MoColors.onSurface)
           .maxLines(2)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
           .width('100%')
         Text(`${m.artistName}${m.playCount > 0 ? ` · ${this.countText(m.playCount)} 次播放` : ''}`)
           .fontSize(10)
-          .fontColor(TEXT_SUB)
+          .fontColor(MoColors.onSurfaceVariant)
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
           .width('100%')
         Text(formatTime(m.durationMs))
           .fontSize(9)
-          .fontColor(TEXT_SUB)
+          .fontColor(MoColors.onSurfaceVariant)
           .width('100%')
       }
       .layoutWeight(1)
@@ -4208,7 +4226,7 @@ struct Index {
   commentSortChip(label: string, sort: number) {
     Text(label)
       .fontSize(11)
-      .fontColor(this.commentSt.sort === sort ? settings.accent() : TEXT_SUB)
+      .fontColor(this.commentSt.sort === sort ? settings.accent() : MoColors.onSurfaceVariant)
       .height(28)
       .padding({ left: 16, right: 16 })
       .borderRadius(theme.chip())
@@ -4227,7 +4245,7 @@ struct Index {
       Row() {
         Text('⌄')
           .fontSize(24)
-          .fontColor(TEXT_SUB)
+          .fontColor(MoColors.onSurfaceVariant)
           .width(44)
           .height(42)
           .textAlign(TextAlign.Center)
@@ -4238,11 +4256,11 @@ struct Index {
         Column({ space: 2 }) {
           Text('评论')
             .fontSize(14)
-            .fontColor(TEXT_MAIN)
+            .fontColor(MoColors.onSurface)
             .letterSpacing(1)
           Text(this.commentSt.total > 0 ? `${this.countText(this.commentSt.total)} 条` : this.commentSt.title)
             .fontSize(9)
-            .fontColor(TEXT_SUB)
+            .fontColor(MoColors.onSurfaceVariant)
             .maxLines(1)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
         }
@@ -4319,7 +4337,7 @@ struct Index {
           Column() {
             Text(c.nickname.length > 0 ? c.nickname.charAt(0) : '♪')
               .fontSize(12)
-              .fontColor(TEXT_SUB)
+              .fontColor(MoColors.onSurfaceVariant)
           }
           .width(30)
           .height(30)
@@ -4345,13 +4363,13 @@ struct Index {
 
         Text(`♥ ${this.countText(c.likedCount)}`)
           .fontSize(9)
-          .fontColor(TEXT_SUB)
+          .fontColor(MoColors.onSurfaceVariant)
       }
       .width('100%')
 
       Text(c.content)
         .fontSize(12)
-        .fontColor(TEXT_MAIN)
+        .fontColor(MoColors.onSurface)
         .lineHeight(18)
         .maxLines(10)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
@@ -4360,7 +4378,7 @@ struct Index {
       if (c.repliedContent.length > 0) {
         Text(`@${c.repliedUser}：${c.repliedContent}`)
           .fontSize(10)
-          .fontColor(TEXT_SUB)
+          .fontColor(MoColors.onSurfaceVariant)
           .lineHeight(15)
           .maxLines(3)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
@@ -4372,7 +4390,7 @@ struct Index {
 
       Text(this.commentDate(c.timeMs))
         .fontSize(9)
-        .fontColor(TEXT_SUB)
+        .fontColor(MoColors.onSurfaceVariant)
         .width('100%')
     }
     .width('100%')
@@ -4389,7 +4407,7 @@ struct Index {
       Row() {
         Text('⌄')
           .fontSize(24)
-          .fontColor(TEXT_SUB)
+          .fontColor(MoColors.onSurfaceVariant)
           .width(44)
           .height(40)
           .textAlign(TextAlign.Center)
@@ -4399,7 +4417,7 @@ struct Index {
         Blank()
         Text('MV')
           .fontSize(14)
-          .fontColor(TEXT_MAIN)
+          .fontColor(MoColors.onSurface)
           .letterSpacing(1)
         Blank()
         Text(this.mvSt.quality)
@@ -4428,11 +4446,11 @@ struct Index {
             .autoPlay(true)
             .controls(true)
             .objectFit(ImageFit.Contain)
-            .borderRadius(theme.chip())
+            .borderRadius(12)
 
           Text(this.mvSt.title)
             .fontSize(16)
-            .fontColor(TEXT_MAIN)
+            .fontColor(MoColors.onSurface)
             .maxLines(2)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
             .width('100%')
@@ -4440,13 +4458,13 @@ struct Index {
 
           Text(`${this.mvSt.artist}${this.mvSt.durationMs > 0 ? ` · ${formatTime(this.mvSt.durationMs)}` : ''}`)
             .fontSize(10)
-            .fontColor(TEXT_SUB)
+            .fontColor(MoColors.onSurfaceVariant)
             .width('100%')
             .textAlign(TextAlign.Center)
 
           Text('视频流来自网易云，清晰度由账号权限决定')
             .fontSize(9)
-            .fontColor(TEXT_SUB)
+            .fontColor(MoColors.onSurfaceVariant)
             .width('100%')
             .textAlign(TextAlign.Center)
             .margin({ top: 8 })
@@ -4510,13 +4528,13 @@ struct Index {
             Column({ space: 4 }) {
               Text(this.actionSong.title)
                 .fontSize(14)
-                .fontColor(TEXT_MAIN)
+                .fontColor(MoColors.onSurface)
                 .maxLines(1)
                 .textOverflow({ overflow: TextOverflow.Ellipsis })
                 .width('100%')
               Text(this.actionSong.artist)
                 .fontSize(10)
-                .fontColor(TEXT_SUB)
+                .fontColor(MoColors.onSurfaceVariant)
                 .maxLines(1)
                 .textOverflow({ overflow: TextOverflow.Ellipsis })
                 .width('100%')
@@ -4589,7 +4607,7 @@ struct Index {
   songActionRow(label: string, danger: boolean, action: () => void) {
     Text(label)
       .fontSize(13)
-      .fontColor(danger ? '#FF6B6B' : TEXT_MAIN)
+      .fontColor(danger ? '#FF6B6B' : MoColors.onSurface)
       .height(46)
       .width('100%')
       .textAlign(TextAlign.Center)
@@ -4649,7 +4667,7 @@ struct Index {
       Row() {
         Text('⌄')
           .fontSize(24)
-          .fontColor(TEXT_SUB)
+          .fontColor(MoColors.onSurfaceVariant)
           .width(44)
           .height(44)
           .textAlign(TextAlign.Center)
@@ -4659,7 +4677,7 @@ struct Index {
         Blank()
         Text('网易云账号')
           .fontSize(14)
-          .fontColor(TEXT_MAIN)
+          .fontColor(MoColors.onSurface)
           .letterSpacing(1)
         Blank()
         Row()
@@ -4690,13 +4708,13 @@ struct Index {
                 }
                 Text(this.auth.nickname)
                   .fontSize(16)
-                  .fontColor(TEXT_MAIN)
+                  .fontColor(MoColors.onSurface)
                 Text(this.auth.vipLabel())
                   .fontSize(11)
                   .fontColor(settings.accent())
                 Text(`UID ${this.auth.userId}`)
                   .fontSize(10)
-                  .fontColor(TEXT_SUB)
+                  .fontColor(MoColors.onSurfaceVariant)
 
                 Text('退出登录')
                   .fontSize(12)
@@ -4733,14 +4751,14 @@ struct Index {
             Text(this.auth.message)
               .fontSize(11)
               .fontColor(this.auth.message.indexOf('失败') >= 0 || this.auth.message.indexOf('无效') >= 0
-                ? '#FF6B6B' : TEXT_SUB)
+                ? '#FF6B6B' : MoColors.onSurfaceVariant)
               .textAlign(TextAlign.Center)
               .width('100%')
           }
 
           Text('凭据只保存在本机，用于读取你自己的歌单与会员权限')
             .fontSize(9)
-            .fontColor(TEXT_SUB)
+            .fontColor(MoColors.onSurfaceVariant)
             .textAlign(TextAlign.Center)
             .width('100%')
             .margin({ top: 4, bottom: 20 })
@@ -4768,7 +4786,7 @@ struct Index {
   loginTabChip(label: string, tab: number) {
     Text(label)
       .fontSize(11)
-      .fontColor(this.loginTab === tab ? MoColors.onAccent : TEXT_SUB)
+      .fontColor(this.loginTab === tab ? MoColors.onAccent : MoColors.onSurfaceVariant)
       .height(32)
       .layoutWeight(1)
       .borderRadius(16)
@@ -4798,7 +4816,7 @@ struct Index {
               .color(settings.accent())
             Text(this.fpReady ? '正在申请二维码…' : '正在准备登录环境…')
               .fontSize(11)
-              .fontColor(TEXT_SUB)
+              .fontColor(MoColors.onSurfaceVariant)
           }
           .width(220)
           .height(220)
@@ -4807,7 +4825,7 @@ struct Index {
           Column({ space: 12 }) {
             Text(this.auth.qrMessage.length > 0 ? this.auth.qrMessage : '二维码不可用')
               .fontSize(11)
-              .fontColor(TEXT_SUB)
+              .fontColor(MoColors.onSurfaceVariant)
               .textAlign(TextAlign.Center)
             Text('刷新二维码')
               .fontSize(11)
@@ -4847,7 +4865,7 @@ struct Index {
           } else {
             Text('用网易云音乐 App 扫描二维码')
               .fontSize(12)
-              .fontColor(TEXT_MAIN)
+              .fontColor(MoColors.onSurface)
           }
         } else {
           Column()
@@ -4857,7 +4875,7 @@ struct Index {
 
         Text('扫码没反应？可切到「Cookie 导入」，从浏览器复制凭据')
           .fontSize(10)
-          .fontColor(TEXT_SUB)
+          .fontColor(MoColors.onSurfaceVariant)
           .textAlign(TextAlign.Center)
       }
       .width('100%')
@@ -4871,15 +4889,15 @@ struct Index {
       Column({ space: 12 }) {
         Text('从浏览器或抓包工具里复制 music.163.com 的 Cookie')
           .fontSize(11)
-          .fontColor(TEXT_SUB)
+          .fontColor(MoColors.onSurfaceVariant)
           .width('100%')
         TextArea({ text: this.auth.cookieDraft, placeholder: 'MUSIC_U=xxxx; __csrf=yyyy' })
-          .placeholderColor(TEXT_SUB)
+          .placeholderColor(MoColors.onSurfaceVariant)
           .fontSize(11)
-          .fontColor(TEXT_MAIN)
+          .fontColor(MoColors.onSurface)
           .height(120)
           .width('100%')
-          .borderRadius(theme.chip())
+          .borderRadius(12)
           .backgroundColor(MoColors.fill)
           .caretColor(settings.accent())
           .onChange((value: string) => {
@@ -4889,7 +4907,7 @@ struct Index {
         Row({ space: 8 }) {
           Text('读剪贴板')
             .fontSize(11)
-            .fontColor(TEXT_SUB)
+            .fontColor(MoColors.onSurfaceVariant)
             .height(34)
             .layoutWeight(1)
             .borderRadius(17)
@@ -4915,7 +4933,7 @@ struct Index {
 
         Text('只填 MUSIC_U 的值也可以；导入后会立刻校验一次')
           .fontSize(9)
-          .fontColor(TEXT_SUB)
+          .fontColor(MoColors.onSurfaceVariant)
           .width('100%')
       }
       .width('100%')
@@ -5138,7 +5156,7 @@ struct Index {
   qualityChip(label: string, quality: number) {
     Text(label)
       .fontSize(11)
-      .fontColor(this.st.onlineQuality === quality ? '#241C18' : TEXT_SUB)
+      .fontColor(this.st.onlineQuality === quality ? '#241C18' : MoColors.onSurfaceVariant)
       .height(30)
       .layoutWeight(1)
       .borderRadius(theme.chip())
@@ -5198,19 +5216,19 @@ struct Index {
       Row({ space: 10 }) {
         Text(`${i + 1}`)
           .fontSize(11)
-          .fontColor(i < 3 ? settings.accent() : TEXT_SUB)
+          .fontColor(i < 3 ? settings.accent() : MoColors.onSurfaceVariant)
           .width(20)
           .textAlign(TextAlign.Center)
         Column({ space: 3 }) {
           Text(this.statTitle(i))
             .fontSize(13)
-            .fontColor(TEXT_MAIN)
+            .fontColor(MoColors.onSurface)
             .maxLines(1)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
             .width('100%')
           Text(this.statArtist(i))
             .fontSize(10)
-            .fontColor(TEXT_SUB)
+            .fontColor(MoColors.onSurfaceVariant)
             .maxLines(1)
             .width('100%')
         }
@@ -5261,7 +5279,7 @@ struct Index {
             .width('100%')
           Text(label)
             .fontSize(10)
-            .fontColor(TEXT_SUB)
+            .fontColor(MoColors.onSurfaceVariant)
             .width('100%')
         }
         .width('100%')
@@ -5278,7 +5296,7 @@ struct Index {
       Row() {
         Text(`最近播放 ${this.recentSongs.length} 首`)
           .fontSize(11)
-          .fontColor(TEXT_SUB)
+          .fontColor(MoColors.onSurfaceVariant)
         Blank()
         Text('刷新')
           .fontSize(11)
@@ -5297,10 +5315,10 @@ struct Index {
         Column({ space: 8 }) {
           Text('还没有播放记录')
             .fontSize(13)
-            .fontColor(TEXT_SUB)
+            .fontColor(MoColors.onSurfaceVariant)
           Text('放几首歌之后这里会按时间倒序出现')
             .fontSize(10)
-            .fontColor(TEXT_SUB)
+            .fontColor(MoColors.onSurfaceVariant)
             .textAlign(TextAlign.Center)
         }
         .width('100%')
@@ -5320,7 +5338,7 @@ struct Index {
       Row() {
         Text(`收藏 ${this.favoriteSongs.length} 首`)
           .fontSize(11)
-          .fontColor(TEXT_SUB)
+          .fontColor(MoColors.onSurfaceVariant)
         Blank()
         Text('播放全部')
           .fontSize(11)
@@ -5342,10 +5360,10 @@ struct Index {
         Column({ space: 8 }) {
           Text('还没有收藏')
             .fontSize(13)
-            .fontColor(TEXT_SUB)
+            .fontColor(MoColors.onSurfaceVariant)
           Text('长按任意歌曲，选「收藏」')
             .fontSize(10)
-            .fontColor(TEXT_SUB)
+            .fontColor(MoColors.onSurfaceVariant)
         }
         .width('100%')
         .layoutWeight(1)
@@ -5431,13 +5449,13 @@ struct Index {
       Column({ space: 4 }) {
         Text(group.name)
           .fontSize(14)
-          .fontColor(TEXT_MAIN)
+          .fontColor(MoColors.onSurface)
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
           .width('100%')
         Text(group.subtitle.length > 0 ? `${group.count} 首 · ${group.subtitle}` : `${group.count} 首`)
           .fontSize(10)
-          .fontColor(TEXT_SUB)
+          .fontColor(MoColors.onSurfaceVariant)
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
           .width('100%')
@@ -5447,7 +5465,7 @@ struct Index {
 
       Text('›')
         .fontSize(18)
-        .fontColor(TEXT_SUB)
+        .fontColor(MoColors.onSurfaceVariant)
     }
     .width('100%')
     .padding({ top: 10, bottom: 10, left: 6, right: 6 })
@@ -5497,7 +5515,7 @@ struct Index {
           Column() {
             Text(this.groupInitial())
               .fontSize(28)
-              .fontColor(TEXT_SUB)
+              .fontColor(MoColors.onSurfaceVariant)
           }
           .width(84)
           .height(84)
@@ -5512,13 +5530,13 @@ struct Index {
       Column({ space: 6 }) {
         Text(this.groupKey)
           .fontSize(16)
-          .fontColor(TEXT_MAIN)
+          .fontColor(MoColors.onSurface)
           .maxLines(2)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
           .width('100%')
         Text(this.groupStats())
           .fontSize(10)
-          .fontColor(TEXT_SUB)
+          .fontColor(MoColors.onSurfaceVariant)
           .width('100%')
         Text('播放全部')
           .fontSize(11)
@@ -5543,7 +5561,7 @@ struct Index {
       if (this.tab === 2 && this.lib.message.length > 0) {
         Text(this.lib.message)
           .fontSize(10)
-          .fontColor(TEXT_SUB)
+          .fontColor(MoColors.onSurfaceVariant)
       }
       if (this.tab === 2 && this.lib.progressText.length > 0) {
         Text(this.lib.progressText)
@@ -5567,13 +5585,13 @@ struct Index {
     Column({ space: 10 }) {
       Text('♫')
         .fontSize(48)
-        .fontColor(TEXT_SUB)
+        .fontColor(MoColors.onSurfaceVariant)
       Text('还没有曲库')
         .fontSize(14)
-        .fontColor(TEXT_SUB)
+        .fontColor(MoColors.onSurfaceVariant)
       Text('用「导入文件」挑几首歌\n或先用「示例曲库」造几首测试曲')
         .fontSize(11)
-        .fontColor(TEXT_SUB)
+        .fontColor(MoColors.onSurfaceVariant)
         .textAlign(TextAlign.Center)
         .lineHeight(18)
     }
@@ -5587,10 +5605,10 @@ struct Index {
     Column({ space: 8 }) {
       Text('没有匹配的歌曲')
         .fontSize(13)
-        .fontColor(TEXT_SUB)
+        .fontColor(MoColors.onSurfaceVariant)
       Text(`曲库里共 ${this.lib.songs.length} 首`)
         .fontSize(10)
-        .fontColor(TEXT_SUB)
+        .fontColor(MoColors.onSurfaceVariant)
     }
     .width('100%')
     .layoutWeight(1)
@@ -5643,7 +5661,7 @@ struct Index {
           Column({ space: 0 }) {
             Text(`${index + 1}`)
               .fontSize(settings.ui(11))
-              .fontColor(this.isCurrent(song) ? settings.accent() : TEXT_SUB)
+              .fontColor(this.isCurrent(song) ? settings.accent() : MoColors.onSurfaceVariant)
           }
           .width(settings.ui(44))
           .height(settings.ui(44))
@@ -5658,13 +5676,13 @@ struct Index {
       Column({ space: 3 }) {
         Text(song.title)
           .fontSize(settings.ui(14))
-          .fontColor(this.isCurrent(song) ? settings.accent() : TEXT_MAIN)
+          .fontColor(this.isCurrent(song) ? settings.accent() : MoColors.onSurface)
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
           .width('100%')
         Text(this.subtitle(song))
           .fontSize(settings.ui(10))
-          .fontColor(TEXT_SUB)
+          .fontColor(MoColors.onSurfaceVariant)
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
           .width('100%')
@@ -5683,7 +5701,7 @@ struct Index {
 
       Text(formatTime(song.durationMs))
         .fontSize(settings.ui(10))
-        .fontColor(TEXT_SUB)
+        .fontColor(MoColors.onSurfaceVariant)
     }
     .width('100%')
     .padding({ top: settings.ui(10), bottom: settings.ui(10), left: 4, right: 8 })
@@ -5749,13 +5767,13 @@ struct Index {
       Column({ space: 3 }) {
         Text(this.player.title.length > 0 ? this.player.title : '未在播放')
           .fontSize(15)
-          .fontColor(TEXT_MAIN)
+          .fontColor(MoColors.onSurface)
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
           .width('100%')
         Text(this.miniSubtitle())
           .fontSize(11)
-          .fontColor(TEXT_SUB)
+          .fontColor(MoColors.onSurfaceVariant)
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
           .width('100%')
@@ -5768,7 +5786,7 @@ struct Index {
           Image($r('app.media.ic_pause'))
             .width(20)
             .height(20)
-            .fillColor(TEXT_MAIN)
+            .fillColor(MoColors.onSurface)
             .draggable(false)
             .transition(TransitionEffect.scale({ x: 0.72, y: 0.72 })
               .animation({ duration: settings.motionMs(300), curve: curves.springMotion(0.32, 0.72) })
@@ -5777,7 +5795,7 @@ struct Index {
           Image($r('app.media.ic_play'))
             .width(20)
             .height(20)
-            .fillColor(TEXT_MAIN)
+            .fillColor(MoColors.onSurface)
             .draggable(false)
             .transition(TransitionEffect.scale({ x: 0.72, y: 0.72 })
               .animation({ duration: settings.motionMs(300), curve: curves.springMotion(0.32, 0.72) })
@@ -5873,7 +5891,7 @@ struct Index {
         Image(icon)
           .width(22)
           .height(22)
-          .fillColor(this.tab === index ? settings.accent() : TEXT_SUB)
+          .fillColor(this.tab === index ? settings.accent() : MoColors.onSurfaceVariant)
           .draggable(false)
       }
       .width(theme.isClean ? 22 : 56)
@@ -5881,7 +5899,7 @@ struct Index {
       Text(label)
         .fontSize(10)
         .fontWeight(this.tab === index ? FontWeight.Medium : FontWeight.Normal)
-        .fontColor(this.tab === index ? settings.accent() : TEXT_SUB)
+        .fontColor(this.tab === index ? settings.accent() : MoColors.onSurfaceVariant)
     }
     .layoutWeight(1)
     .height(theme.isClean ? 52 : 64)
@@ -5916,11 +5934,11 @@ struct Index {
       Image(icon)
         .width(24)
         .height(24)
-        .fillColor(this.tab === index ? TEXT_MAIN : TEXT_SUB)
+        .fillColor(this.tab === index ? MoColors.onSurface : MoColors.onSurfaceVariant)
         .draggable(false)
       Text(label)
         .fontSize(10)
-        .fontColor(this.tab === index ? TEXT_MAIN : TEXT_SUB)
+        .fontColor(this.tab === index ? MoColors.onSurface : MoColors.onSurfaceVariant)
     }
     .width('100%')
     .height(60)
@@ -6127,7 +6145,7 @@ struct Index {
               .fontColor('#D6C8C1')
             Text('把同名 .lrc / .yrc 放在歌曲旁边，或在设置里导入')
               .fontSize(10)
-              .fontColor(TEXT_SUB)
+              .fontColor(MoColors.onSurfaceVariant)
               .textAlign(TextAlign.Center)
           }
           .width('100%')
@@ -6305,10 +6323,10 @@ struct Index {
       Row({ space: 8 }) {
         Text('播放队列')
           .fontSize(16)
-          .fontColor(TEXT_MAIN)
+          .fontColor(MoColors.onSurface)
         Text(`${playback.queueLength()} 首`)
           .fontSize(10)
-          .fontColor(TEXT_SUB)
+          .fontColor(MoColors.onSurfaceVariant)
         Blank()
         Text('清空')
           .fontSize(11)
@@ -6320,7 +6338,7 @@ struct Index {
           })
         Text('✕')
           .fontSize(16)
-          .fontColor(TEXT_SUB)
+          .fontColor(MoColors.onSurfaceVariant)
           .width(40)
           .height(40)
           .textAlign(TextAlign.Center)
@@ -6337,20 +6355,20 @@ struct Index {
             Row({ space: 10 }) {
               Text(`${index + 1}`)
                 .fontSize(10)
-                .fontColor(song.path === this.player.currentPath ? settings.accent() : TEXT_SUB)
+                .fontColor(song.path === this.player.currentPath ? settings.accent() : MoColors.onSurfaceVariant)
                 .width(20)
                 .textAlign(TextAlign.Center)
 
               Column({ space: 3 }) {
                 Text(song.title)
                   .fontSize(13)
-                  .fontColor(song.path === this.player.currentPath ? settings.accent() : TEXT_MAIN)
+                  .fontColor(song.path === this.player.currentPath ? settings.accent() : MoColors.onSurface)
                   .maxLines(1)
                   .textOverflow({ overflow: TextOverflow.Ellipsis })
                   .width('100%')
                 Text(song.artist.length > 0 ? song.artist : '未知艺术家')
                   .fontSize(10)
-                  .fontColor(TEXT_SUB)
+                  .fontColor(MoColors.onSurfaceVariant)
                   .maxLines(1)
                   .width('100%')
               }
@@ -6359,7 +6377,7 @@ struct Index {
 
               Text(formatTime(song.durationMs))
                 .fontSize(10)
-                .fontColor(TEXT_SUB)
+                .fontColor(MoColors.onSurfaceVariant)
             }
             .width('100%')
             .padding({ top: 9, bottom: 9, left: 6, right: 6 })
@@ -6740,7 +6758,7 @@ struct Index {
                   Image($r('app.media.ic_note'))
                     .width(48)
                     .height(48)
-                    .fillColor(TEXT_SUB)
+                    .fillColor(MoColors.onSurfaceVariant)
                     .draggable(false)
                 }
                 .width('100%')
@@ -6936,7 +6954,7 @@ struct Index {
                 Text(line.text)
                   .fontSize(settings.scale(18))
                   .fontWeight(index === this.lyrics.currentIndex ? FontWeight.Medium : FontWeight.Normal)
-                  .fontColor(index === this.lyrics.currentIndex ? '#FFFFFF' : TEXT_SUB)
+                  .fontColor(index === this.lyrics.currentIndex ? '#FFFFFF' : MoColors.onSurfaceVariant)
                   .textAlign(TextAlign.Center)
                   .maxLines(2)
                   .textOverflow({ overflow: TextOverflow.Ellipsis })
@@ -6981,7 +6999,7 @@ struct Index {
         Column() {
           Text('暂无歌词')
             .fontSize(13)
-            .fontColor(TEXT_SUB)
+            .fontColor(MoColors.onSurfaceVariant)
         }
         .width('100%')
         .layoutWeight(1)
@@ -7056,7 +7074,7 @@ struct Index {
               Image($r('app.media.ic_note'))
                 .width(56)
                 .height(56)
-                .fillColor(TEXT_SUB)
+                .fillColor(MoColors.onSurfaceVariant)
                 .draggable(false)
             }
             .width('100%')
