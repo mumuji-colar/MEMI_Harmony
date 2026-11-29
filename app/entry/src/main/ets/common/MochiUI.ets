@@ -284,9 +284,7 @@ export struct MochiSegmented {
           .width(this.segWidth())
           .height(MochiSegmented.CLEAN_H - MochiSegmented.INSET * 2)
           .borderRadius(16)
-          .backgroundColor(settings.accentSoft(0.20))
-          .borderWidth(1)
-          .borderColor(settings.accentSoft(0.32))
+          .backgroundColor(settings.accent())
           .translate({
             x: MochiSegmented.INSET + this.index * this.segWidth(),
             y: MochiSegmented.INSET
@@ -299,14 +297,14 @@ export struct MochiSegmented {
           Text(label)
             .fontSize(13)
             .fontWeight(this.index === i ? FontWeight.Medium : FontWeight.Normal)
-            .fontColor(this.index === i ? settings.accent() : '#B8FFFFFF')
+            .fontColor(this.index === i ? MoColors.onAccent : MoColors.onSurface)
             .textAlign(TextAlign.Center)
             .height(theme.isClean ? MochiSegmented.CLEAN_H : MochiSegmented.M3_H)
             .layoutWeight(1)
             .borderRadius(theme.isClean ? 0 : 18)
             .backgroundColor(theme.isClean
               ? Color.Transparent
-              : (this.index === i ? settings.accentSoft(0.20) : Color.Transparent))
+              : (this.index === i ? settings.accent() : Color.Transparent))
             .onClick(() => {
               this.onSelect(i);
             })

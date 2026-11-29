@@ -1445,9 +1445,8 @@ struct Index {
       }
     }
     .width('100%')
-    .height('100%')
-    .justifyContent(FlexAlign.Start)
-    .padding({ bottom: 16 })
+    // 不要 height('100%')：在 Scroll 里会把高度锁成一屏，下半截内容滚不到
+    .padding({ bottom: this.bottomInset + 96 })
   }
 
   @Builder
@@ -1503,9 +1502,8 @@ struct Index {
       }
     }
     .width('100%')
-    .height('100%')
-    .justifyContent(FlexAlign.Start)
-    .padding({ bottom: 16 })
+    // 不要 height('100%')：在 Scroll 里会把高度锁成一屏，下半截内容滚不到
+    .padding({ bottom: this.bottomInset + 96 })
   }
 
   @Builder
@@ -1556,9 +1554,8 @@ struct Index {
         .padding({ left: 4, top: 8 })
     }
     .width('100%')
-    .height('100%')
-    .justifyContent(FlexAlign.Start)
-    .padding({ bottom: 16 })
+    // 不要 height('100%')：在 Scroll 里会把高度锁成一屏，下半截内容滚不到
+    .padding({ bottom: this.bottomInset + 96 })
   }
 
   @Builder
@@ -1647,9 +1644,8 @@ struct Index {
       }
     }
     .width('100%')
-    .height('100%')
-    .justifyContent(FlexAlign.Start)
-    .padding({ bottom: 16 })
+    // 不要 height('100%')：在 Scroll 里会把高度锁成一屏，下半截内容滚不到
+    .padding({ bottom: this.bottomInset + 96 })
   }
 
   @Builder
@@ -1742,9 +1738,8 @@ struct Index {
       }
     }
     .width('100%')
-    .height('100%')
-    .justifyContent(FlexAlign.Start)
-    .padding({ bottom: 16 })
+    // 不要 height('100%')：在 Scroll 里会把高度锁成一屏，下半截内容滚不到
+    .padding({ bottom: this.bottomInset + 96 })
   }
 
   @Builder
@@ -1797,9 +1792,8 @@ struct Index {
         .margin({ top: 18, bottom: 8 })
     }
     .width('100%')
-    .height('100%')
-    .justifyContent(FlexAlign.Start)
-    .padding({ bottom: 16 })
+    // 不要 height('100%')：在 Scroll 里会把高度锁成一屏，下半截内容滚不到
+    .padding({ bottom: this.bottomInset + 96 })
   }
 
   @Builder
@@ -1844,9 +1838,8 @@ struct Index {
         .padding({ left: 4, top: 10 })
     }
     .width('100%')
-    .height('100%')
-    .justifyContent(FlexAlign.Start)
-    .padding({ bottom: 16 })
+    // 不要 height('100%')：在 Scroll 里会把高度锁成一屏，下半截内容滚不到
+    .padding({ bottom: this.bottomInset + 96 })
   }
 
   @Builder
@@ -1889,9 +1882,8 @@ struct Index {
         .padding({ left: 4, top: 12 })
     }
     .width('100%')
-    .height('100%')
-    .justifyContent(FlexAlign.Start)
-    .padding({ bottom: 16 })
+    // 不要 height('100%')：在 Scroll 里会把高度锁成一屏，下半截内容滚不到
+    .padding({ bottom: this.bottomInset + 96 })
   }
 
   // ─────────────────── 页签 / 底部悬浮层 ───────────────────

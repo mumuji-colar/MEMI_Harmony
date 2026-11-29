@@ -147,7 +147,7 @@ export class MoColors {
 
   /** 主题色上的文字 */
   static get onAccent(): string {
-    return scheme.dark ? '#1E1A18' : '#FFFFFF';
+    return '#241C18';
   }
 
   /* 遮罩 */
