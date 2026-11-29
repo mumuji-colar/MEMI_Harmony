@@ -628,7 +628,7 @@ struct Index {
           colors: [[MoColors.pageTop, 0.0], [MoColors.pageMid, 0.55], [MoColors.pageBottom, 1.0]]
         })
 
-      if (this.st.blur) {
+      if (theme.isClean && this.st.blur) {
         // 用径向渐变做光晕：比 blur(Circle) 稳，不会被裁成方块，
         // 低端机上也是单次绘制，不产生逐帧开销。
         Column()
@@ -5814,23 +5814,7 @@ struct Index {
           .animation({ curve: MochiSpring.snappy(), duration: 420 })
       }
       // Material：指示器只包住图标，是 NavigationBar 的 pill
-      if (this.tabBarWidth > 0 && !theme.isClean) {
-        // 整格容器居中，避免手算偏移把药丸和图标错开
-        Column() {
-          Row()
-            .width(56)
-            .height(32)
-            .borderRadius(16)
-            .backgroundColor(settings.accentSoft(0.22))
-        }
-        .width(this.tabBarWidth / 4)
-        .height(64)
-        .alignItems(HorizontalAlign.Center)
-        .justifyContent(FlexAlign.Start)
-        .padding({ top: 7 })
-        .translate({ x: this.tab * (this.tabBarWidth / 4), y: 0 })
-        .animation({ curve: MochiSpring.snappy(), duration: 420 })
-      }
+
 
       Row() {
         this.tabItem('首页', 0, $r('app.media.ic_tab_home'))
@@ -5877,11 +5861,23 @@ struct Index {
   @Builder
   tabItem(label: string, index: number, icon: Resource) {
     Column({ space: 4 }) {
-      Image(icon)
-        .width(22)
-        .height(22)
-        .fillColor(this.tab === index ? settings.accent() : TEXT_SUB)
-        .draggable(false)
+      // Material 的指示器直接画在选中项里，不靠坐标推算，天然对齐
+      Stack() {
+        if (!theme.isClean && this.tab === index) {
+          Row()
+            .width(56)
+            .height(32)
+            .borderRadius(16)
+            .backgroundColor(settings.accentSoft(0.22))
+        }
+        Image(icon)
+          .width(22)
+          .height(22)
+          .fillColor(this.tab === index ? settings.accent() : TEXT_SUB)
+          .draggable(false)
+      }
+      .width(theme.isClean ? 22 : 56)
+      .height(theme.isClean ? 22 : 32)
       Text(label)
         .fontSize(10)
         .fontWeight(this.tab === index ? FontWeight.Medium : FontWeight.Normal)

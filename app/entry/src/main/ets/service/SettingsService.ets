@@ -106,6 +106,9 @@ export class SettingsState {
 }
 
 export class SettingsService {
+  /** 切到 Material 时把 Clean 的毛玻璃设置存起来，切回来还能还原 */
+  private cleanGlassBackup: number = 55;
+  private cleanBlurBackup: boolean = true;
   readonly state: SettingsState = new SettingsState();
   private store: preferences.Preferences | null = null;
   private loaded: boolean = false;
@@ -144,6 +147,10 @@ export class SettingsService {
       this.state.uiScale = this.clampUi(rec.uiScale);
     this.state.uiStyle = rec.uiStyle === MochiUiStyle.Material ? MochiUiStyle.Material : MochiUiStyle.Clean;
     theme.setStyle(this.state.uiStyle);
+    if (this.state.uiStyle === MochiUiStyle.Material) {
+      this.state.blur = false;
+      this.state.chromeGlass = 0;
+    }
       this.state.externalLyricFirst = rec.externalLyricFirst !== false;
       this.state.autoSource = rec.autoSource === true;
       Logger.i(`设置已恢复 主题=${ACCENTS[this.state.accentIndex].name} 毛玻璃=${this.state.blur}`);
@@ -312,6 +319,17 @@ export class SettingsService {
   async setUiStyle(v: number): Promise<void> {
     this.state.uiStyle = v === MochiUiStyle.Material ? MochiUiStyle.Material : MochiUiStyle.Clean;
     theme.setStyle(this.state.uiStyle);
+    if (this.state.uiStyle === MochiUiStyle.Material) {
+      // Material 的栏是实心面，毛玻璃直接关死（开关也已隐藏）
+      this.cleanGlassBackup = this.state.chromeGlass;
+      this.cleanBlurBackup = this.state.blur;
+      this.state.blur = false;
+      this.state.chromeGlass = 0;
+    } else {
+      // 切回 Clean：还原进 Material 前的设置
+      this.state.blur = this.cleanBlurBackup;
+      this.state.chromeGlass = this.cleanGlassBackup;
+    }
     await this.save();
   }
 
@@ -385,6 +403,10 @@ export class SettingsService {
       this.state.uiScale = this.clampUi(rec.uiScale);
     this.state.uiStyle = rec.uiStyle === MochiUiStyle.Material ? MochiUiStyle.Material : MochiUiStyle.Clean;
     theme.setStyle(this.state.uiStyle);
+    if (this.state.uiStyle === MochiUiStyle.Material) {
+      this.state.blur = false;
+      this.state.chromeGlass = 0;
+    }
       this.state.externalLyricFirst = rec.externalLyricFirst !== false;
       this.state.autoSource = rec.autoSource === true;
       await this.save();
