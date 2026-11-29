@@ -223,6 +223,11 @@ export class MoColors {
     return scheme.dark ? accent : darken(accent, 0.42);
   }
 
+  /** Material 开关开启态的滑块：深色下用深滑块压亮橙轨，浅色下用白滑块 */
+  static get switchThumbOn(): string {
+    return scheme.dark ? '#1E1A18' : '#FFFFFF';
+  }
+
   /** 主题色 */
   static primary(accent: string): string {
     return accent;

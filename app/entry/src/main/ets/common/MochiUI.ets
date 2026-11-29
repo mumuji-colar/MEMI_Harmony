@@ -107,7 +107,7 @@ export struct MochiSwitch {
         .borderRadius(this.thumbH() / 2)
         .backgroundColor(theme.isClean
           ? THUMB
-          : (this.visual ? MoColors.onAccent : MoColors.onSurfaceVariant))
+          : (this.visual ? MoColors.switchThumbOn : MoColors.onSurfaceVariant))
         .shadow({ radius: theme.isClean ? 6 : 0, color: '#38000000', offsetX: 0, offsetY: 2 })
         .scale({ x: this.pressed ? 1.06 : 1, y: this.pressed ? 1.06 : 1 })
         .translate({
