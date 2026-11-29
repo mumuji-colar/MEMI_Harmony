@@ -1385,7 +1385,9 @@ struct Index {
           })
         }
         this.settingsDivider()
-        this.chromeGlassSlider()
+        if (theme.isClean) {
+          this.chromeGlassSlider()
+        }
         this.settingsDivider()
         this.settingsToggleRow('列表缩略图', '从音频里解出封面，关闭可省内存', this.st.showThumbs, (on: boolean) => {
           settings.setShowThumbs(on);

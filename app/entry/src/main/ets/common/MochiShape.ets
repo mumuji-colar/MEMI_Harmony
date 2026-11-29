@@ -58,8 +58,9 @@ export function mochiRectCommands(widthPx: number, heightPx: number, radiusPx: n
 
 /** 方形封面用：传入 vp 尺寸 */
 export function mochiSquircle(sizeVp: number, radiusVp: number): PathShape {
-  // PathShape 的坐标是 vp，不要再转 px，否则路径会被放大 1.5 倍、圆角看着像正圆
-  return new PathShape({ commands: mochiRectCommands(sizeVp, sizeVp, radiusVp) });
+  // PathShape 的命令单位是 px：传 vp 会让路径缩成 1/密度，图片被裁成小方块
+  const px = vp2px(sizeVp);
+  return new PathShape({ commands: mochiRectCommands(px, px, vp2px(radiusVp)) });
 }
 
 /* ───────────────── 通用容器 ───────────────── */

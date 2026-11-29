@@ -1,6 +1,7 @@
 import { curves } from '@kit.ArkUI';
 import { settings } from '../service/SettingsService';
 import { theme } from './MochiTheme';
+import { MoColors } from './MochiColors';
 
 /**
  * 自绘控件：开关、滑块、分段控件。
@@ -48,11 +49,7 @@ export class MochiSpring {
 /* Clean 的底槽与滑块 */
 const TRACK_OFF: string = '#3DFFFFFF';
 const THUMB: string = '#FFFFFF';
-/* Material 的底槽、未选中滑块、描边 */
-const M3_TRACK_OFF: string = '#4A403A';
-const M3_THUMB_OFF: string = '#8A7F79';
-const M3_ON_PRIMARY: string = '#1E1A18';
-const M3_OUTLINE: string = '#3F3733';
+/* Material 的底槽、未选中滑块、描边都跟着深浅色走 */
 
 @ComponentV2
 export struct MochiSwitch {
@@ -101,7 +98,7 @@ export struct MochiSwitch {
         .borderRadius(this.trackH() / 2)
         .backgroundColor(this.visual
           ? settings.accent()
-          : (theme.isClean ? TRACK_OFF : M3_TRACK_OFF))
+          : (theme.isClean ? MoColors.trackOff : MoColors.outlineVariant))
 
       // Material 的滑块在开启态用 onPrimary 深色，压在主题色轨道上
       Row()
@@ -110,7 +107,7 @@ export struct MochiSwitch {
         .borderRadius(this.thumbH() / 2)
         .backgroundColor(theme.isClean
           ? THUMB
-          : (this.visual ? M3_ON_PRIMARY : M3_THUMB_OFF))
+          : (this.visual ? MoColors.onAccent : MoColors.onSurfaceVariant))
         .shadow({ radius: theme.isClean ? 6 : 0, color: '#38000000', offsetX: 0, offsetY: 2 })
         .scale({ x: this.pressed ? 1.06 : 1, y: this.pressed ? 1.06 : 1 })
         .translate({
@@ -194,7 +191,7 @@ export struct MochiSlider {
           .width('100%')
           .height(this.trackH())
           .borderRadius(this.trackH() / 2)
-          .backgroundColor(theme.isClean ? TRACK_OFF : M3_TRACK_OFF)
+          .backgroundColor(theme.isClean ? MoColors.trackOff : MoColors.outlineVariant)
           .position({ x: 0, y: (MochiSlider.HEIGHT - this.trackH()) / 2 })
 
         // 已走过的部分
@@ -322,8 +319,8 @@ export struct MochiSegmented {
     .height(theme.isClean ? MochiSegmented.CLEAN_H : MochiSegmented.M3_H)
     .borderRadius(theme.isClean ? 18 : 20)
     .borderWidth(theme.isClean ? 0 : 1)
-    .borderColor(theme.isClean ? '#00000000' : M3_OUTLINE)
-    .backgroundColor(theme.isClean ? TRACK_OFF : '#00000000')
+    .borderColor(theme.isClean ? '#00000000' : MoColors.outline)
+    .backgroundColor(theme.isClean ? MoColors.trackOff : '#00000000')
     .onAreaChange((oldValue: Area, newValue: Area) => {
       this.barWidth = Number(newValue.width);
     })
