@@ -758,7 +758,7 @@ struct Index {
             LoadingProgress()
               .width(22)
               .height(22)
-              .color(settings.accent())
+              .color(MoColors.textAccent(settings.accent()))
             Text('正在加载推荐…')
               .fontSize(11)
               .fontColor(MoColors.onSurfaceVariant)
@@ -812,7 +812,7 @@ struct Index {
                 LoadingProgress()
                   .width(16)
                   .height(16)
-                  .color(settings.accent())
+                  .color(MoColors.textAccent(settings.accent()))
                 Text('正在加载更多…')
                   .fontSize(10)
                   .fontColor(MoColors.onSurfaceVariant)
@@ -914,7 +914,7 @@ struct Index {
             Row() {
               Text(`‹ ${this.favTab === 1 ? '全部专辑' : '全部艺术家'}`)
                 .fontSize(11)
-                .fontColor(settings.accent())
+                .fontColor(MoColors.textAccent(settings.accent()))
                 .padding({ left: 10, right: 10, top: 5, bottom: 5 })
                 .borderRadius(12)
                 .backgroundColor(settings.accentSoft(0.10))
@@ -959,7 +959,7 @@ struct Index {
         Row() {
           Text('‹ 返回')
             .fontSize(11)
-            .fontColor(settings.accent())
+            .fontColor(MoColors.textAccent(settings.accent()))
             .padding({ left: 10, right: 10, top: 5, bottom: 5 })
             .borderRadius(12)
             .backgroundColor(settings.accentSoft(0.10))
@@ -1128,7 +1128,7 @@ struct Index {
       Text(title)
         .fontSize(13)
         .fontWeight(FontWeight.Medium)
-        .fontColor(settings.accent())
+        .fontColor(MoColors.textAccent(settings.accent()))
       Text(desc)
         .fontSize(10)
         .fontColor(MoColors.onSurfaceVariant)
@@ -1144,7 +1144,7 @@ struct Index {
       Text(glyph)
         .fontSize(13)
         .fontWeight(FontWeight.Medium)
-        .fontColor(settings.accent())
+        .fontColor(MoColors.textAccent(settings.accent()))
         .width(30)
         .height(30)
         .borderRadius(9)
@@ -1610,7 +1610,7 @@ struct Index {
             Text('下')
               .fontSize(13)
               .fontWeight(FontWeight.Medium)
-              .fontColor(settings.accent())
+              .fontColor(MoColors.textAccent(settings.accent()))
               .width(30)
               .height(30)
               .borderRadius(9)
@@ -1719,7 +1719,7 @@ struct Index {
             Blank()
             Text(settings.onlineQualityLabel())
               .fontSize(11)
-              .fontColor(settings.accent())
+              .fontColor(MoColors.textAccent(settings.accent()))
           }
           .width('100%')
 
@@ -1877,7 +1877,7 @@ struct Index {
       if (this.backupMsg.length > 0) {
         Text(this.backupMsg)
           .fontSize(10)
-          .fontColor(settings.accent())
+          .fontColor(MoColors.textAccent(settings.accent()))
           .width('100%')
           .padding({ left: 4, top: 12 })
       }
@@ -2082,7 +2082,7 @@ struct Index {
 
           Text('查看完整隐私政策 ›')
             .fontSize(12)
-            .fontColor(settings.accent())
+            .fontColor(MoColors.textAccent(settings.accent()))
             .padding({ top: 2, bottom: 2 })
             .onClick(() => {
               this.showPrivacyText = true;
@@ -2332,7 +2332,7 @@ struct Index {
         Blank()
         Text('＋ 新建歌单')
           .fontSize(11)
-          .fontColor(settings.accent())
+          .fontColor(MoColors.textAccent(settings.accent()))
           .padding({ left: 10, right: 10, top: 5, bottom: 5 })
           .borderRadius(theme.chip())
           .backgroundColor(settings.accentSoft(0.10))
@@ -2415,7 +2415,7 @@ struct Index {
       Row({ space: 8 }) {
         Text('‹ 全部歌单')
           .fontSize(11)
-          .fontColor(settings.accent())
+          .fontColor(MoColors.textAccent(settings.accent()))
           .padding({ left: 10, right: 10, top: 5, bottom: 5 })
           .borderRadius(theme.chip())
           .backgroundColor(settings.accentSoft(0.10))
@@ -2578,7 +2578,7 @@ struct Index {
 
           Text('＋ 新建歌单并加入')
             .fontSize(12)
-            .fontColor(settings.accent())
+            .fontColor(MoColors.textAccent(settings.accent()))
             .width('100%')
             .textAlign(TextAlign.Center)
             .padding({ top: 10, bottom: 10 })
@@ -2967,7 +2967,7 @@ struct Index {
         LoadingProgress()
           .width(16)
           .height(16)
-          .color(settings.accent())
+          .color(MoColors.textAccent(settings.accent()))
       }
     }
     .width('100%')
@@ -3032,7 +3032,7 @@ struct Index {
       LoadingProgress()
         .width(28)
         .height(28)
-        .color(settings.accent())
+        .color(MoColors.textAccent(settings.accent()))
       Text(text)
         .fontSize(11)
         .fontColor(MoColors.onSurfaceVariant)
@@ -3091,7 +3091,7 @@ struct Index {
               LoadingProgress()
                 .width(16)
                 .height(16)
-                .color(settings.accent())
+                .color(MoColors.textAccent(settings.accent()))
               Text('正在加载推荐…')
                 .fontSize(11)
                 .fontColor(MoColors.onSurfaceVariant)
@@ -3181,11 +3181,11 @@ struct Index {
     Row({ space: 7 }) {
       Text(glyph)
         .fontSize(14)
-        .fontColor(settings.accent())
+        .fontColor(MoColors.textAccent(settings.accent()))
       Text(title)
         .fontSize(16)
         .fontWeight(FontWeight.Bold)
-        .fontColor(settings.accent())
+        .fontColor(MoColors.textAccent(settings.accent()))
         .letterSpacing(0.6)
     }
     .width('100%')
@@ -3490,7 +3490,7 @@ struct Index {
         Image($r('app.media.ic_heart'))
           .width(12)
           .height(12)
-          .fillColor(settings.accent())
+          .fillColor(MoColors.textAccent(settings.accent()))
           .margin({ right: 5 })
           .draggable(false)
       }
@@ -3499,7 +3499,7 @@ struct Index {
         LoadingProgress()
           .width(16)
           .height(16)
-          .color(settings.accent())
+          .color(MoColors.textAccent(settings.accent()))
       } else {
         Text(formatTime(song.durationMs))
           .fontSize(10)
@@ -3525,7 +3525,7 @@ struct Index {
       Row({ space: 8 }) {
         Text(`‹ ${this.online.detailKind === 'album' ? '返回专辑' : '返回歌单'}`)
           .fontSize(11)
-          .fontColor(settings.accent())
+          .fontColor(MoColors.textAccent(settings.accent()))
           .padding({ left: 10, right: 10, top: 5, bottom: 5 })
           .borderRadius(theme.chip())
           .backgroundColor(settings.accentSoft(0.10))
@@ -3773,7 +3773,7 @@ struct Index {
           Progress({ value: Math.round(t.progress() * 100), total: 100, type: ProgressType.Linear })
             .layoutWeight(1)
             .height(4)
-            .color(settings.accent())
+            .color(MoColors.textAccent(settings.accent()))
             .backgroundColor(MoColors.fillStrong)
           Text(`${Math.round(t.progress() * 100)}%`)
             .fontSize(9)
@@ -4032,7 +4032,7 @@ struct Index {
                     .width('100%')
                   Text(this.briefOpen ? '收起' : '展开')
                     .fontSize(9)
-                    .fontColor(settings.accent())
+                    .fontColor(MoColors.textAccent(settings.accent()))
                     .onClick(() => {
                       this.briefOpen = !this.briefOpen;
                     })
@@ -4078,7 +4078,7 @@ struct Index {
             if (this.artistSt.hasMore) {
               Text(this.artistSt.loadingMore ? '加载中…' : '加载更多')
                 .fontSize(11)
-                .fontColor(settings.accent())
+                .fontColor(MoColors.textAccent(settings.accent()))
                 .height(34)
                 .width('100%')
                 .textAlign(TextAlign.Center)
@@ -4296,7 +4296,7 @@ struct Index {
             ListItem() {
               Text(this.commentSt.loadingMore ? '加载中…' : '加载更多')
                 .fontSize(11)
-                .fontColor(settings.accent())
+                .fontColor(MoColors.textAccent(settings.accent()))
                 .height(36)
                 .width('100%')
                 .textAlign(TextAlign.Center)
@@ -4357,7 +4357,7 @@ struct Index {
           if (c.isHot) {
             Text('热门评论')
               .fontSize(8)
-              .fontColor(settings.accent())
+              .fontColor(MoColors.textAccent(settings.accent()))
           }
         }
         .layoutWeight(1)
@@ -4424,7 +4424,7 @@ struct Index {
         Blank()
         Text(this.mvSt.quality)
           .fontSize(9)
-          .fontColor(settings.accent())
+          .fontColor(MoColors.textAccent(settings.accent()))
           .padding({ left: 8, right: 8, top: 3, bottom: 3 })
           .borderRadius(9)
           .backgroundColor(settings.accentSoft(0.10))
@@ -4713,7 +4713,7 @@ struct Index {
                   .fontColor(MoColors.onSurface)
                 Text(this.auth.vipLabel())
                   .fontSize(11)
-                  .fontColor(settings.accent())
+                  .fontColor(MoColors.textAccent(settings.accent()))
                 Text(`UID ${this.auth.userId}`)
                   .fontSize(10)
                   .fontColor(MoColors.onSurfaceVariant)
@@ -4815,7 +4815,7 @@ struct Index {
             LoadingProgress()
               .width(32)
               .height(32)
-              .color(settings.accent())
+              .color(MoColors.textAccent(settings.accent()))
             Text(this.fpReady ? '正在申请二维码…' : '正在准备登录环境…')
               .fontSize(11)
               .fontColor(MoColors.onSurfaceVariant)
@@ -4863,7 +4863,7 @@ struct Index {
           if (this.auth.qrPhase === QrPhase.SCANNED) {
             Text('已扫码，请在手机上确认')
               .fontSize(12)
-              .fontColor(settings.accent())
+              .fontColor(MoColors.textAccent(settings.accent()))
           } else {
             Text('用网易云音乐 App 扫描二维码')
               .fontSize(12)
@@ -5238,7 +5238,7 @@ struct Index {
         .alignItems(HorizontalAlign.Start)
         Text(`${this.statCount(i)}`)
           .fontSize(12)
-          .fontColor(settings.accent())
+          .fontColor(MoColors.textAccent(settings.accent()))
       }
       .width('100%')
       .padding({ top: 9, bottom: 9, left: 14, right: 14 })
@@ -5276,7 +5276,7 @@ struct Index {
         Column({ space: 6 }) {
           Text(value)
             .fontSize(20)
-            .fontColor(settings.accent())
+            .fontColor(MoColors.textAccent(settings.accent()))
             .fontWeight(FontWeight.Medium)
             .width('100%')
           Text(label)
@@ -5302,7 +5302,7 @@ struct Index {
         Blank()
         Text('刷新')
           .fontSize(11)
-          .fontColor(settings.accent())
+          .fontColor(MoColors.textAccent(settings.accent()))
           .padding({ left: 10, right: 10, top: 5, bottom: 5 })
           .borderRadius(12)
           .backgroundColor(settings.accentSoft(0.10))
@@ -5482,7 +5482,7 @@ struct Index {
       Row({ space: 6 }) {
         Text(`‹ ${this.viewMode === 1 ? '全部专辑' : '全部艺术家'}`)
           .fontSize(11)
-          .fontColor(settings.accent())
+          .fontColor(MoColors.textAccent(settings.accent()))
           .padding({ left: 10, right: 10, top: 5, bottom: 5 })
           .borderRadius(12)
           .backgroundColor(settings.accentSoft(0.10))
@@ -5568,7 +5568,7 @@ struct Index {
       if (this.tab === 2 && this.lib.progressText.length > 0) {
         Text(this.lib.progressText)
           .fontSize(10)
-          .fontColor(settings.accent())
+          .fontColor(MoColors.textAccent(settings.accent()))
       }
       if (this.player.errorMsg.length > 0) {
         Text(this.player.errorMsg)
@@ -5696,7 +5696,7 @@ struct Index {
         Image($r('app.media.ic_heart'))
           .width(settings.ui(12))
           .height(settings.ui(12))
-          .fillColor(settings.accent())
+          .fillColor(MoColors.textAccent(settings.accent()))
           .margin({ right: 5 })
           .draggable(false)
       }

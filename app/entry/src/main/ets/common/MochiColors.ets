@@ -53,6 +53,19 @@ export function withAlpha(hex: string, alpha: number): string {
   return `#${aa}${hex.replace('#', '').substring(0, 6)}`;
 }
 
+/** 把颜色往黑里压，用于浅色模式下的文字/图标（橙字压米白底只有 2.3:1） */
+function darken(hex: string, amount: number): string {
+  const h = hex.replace('#', '');
+  const r = Math.round(hexByte(h, 0) * (1 - amount));
+  const g = Math.round(hexByte(h, 2) * (1 - amount));
+  const b = Math.round(hexByte(h, 4) * (1 - amount));
+  const two = (v: number): string => {
+    const s = v.toString(16).toUpperCase();
+    return s.length < 2 ? '0' + s : s;
+  };
+  return '#' + two(r) + two(g) + two(b);
+}
+
 export class MoColors {
   /* 页面底色渐变三停靠点 */
   static get pageTop(): string {
@@ -110,7 +123,7 @@ export class MoColors {
   }
 
   static get onSurfaceFaint(): string {
-    return scheme.dark ? '#7A6A62' : '#8C8079';
+    return scheme.dark ? '#7A6A62' : '#6B5F57';
   }
 
   /* 描边 */
@@ -203,6 +216,11 @@ export class MoColors {
 
   static get coverPlaceholder(): string {
     return withAlpha(MoColors.onSurface, 0.08);
+  }
+
+  /** 文字/图标用的主题色：浅色下压深到可读，深色下原样 */
+  static textAccent(accent: string): string {
+    return scheme.dark ? accent : darken(accent, 0.42);
   }
 
   /** 主题色 */
