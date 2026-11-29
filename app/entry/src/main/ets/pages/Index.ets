@@ -774,7 +774,7 @@ struct Index {
               .fontSize(11)
               .fontColor(MoColors.onAccent)
               .height(32)
-              .padding({ left: 18, right: 18 })
+              .padding({ left: theme.pagePadding(), right: theme.pagePadding() })
               .borderRadius(16)
               .textAlign(TextAlign.Center)
               .backgroundColor(settings.accent())
@@ -1543,7 +1543,7 @@ struct Index {
       .fontColor(this.st.sortMode === mode ? '#241C18' : TEXT_SUB)
       .height(30)
       .layoutWeight(1)
-      .borderRadius(15)
+      .borderRadius(theme.chip())
       .textAlign(TextAlign.Center)
       .backgroundColor(this.st.sortMode === mode ? settings.accent() : MoColors.fill)
       .onClick(() => {
@@ -1669,7 +1669,7 @@ struct Index {
             .fontColor(this.auth.loggedIn ? '#FF6B6B' : '#241C18')
             .height(28)
             .padding({ left: 16, right: 16 })
-            .borderRadius(14)
+            .borderRadius(theme.chip())
             .textAlign(TextAlign.Center)
             .backgroundColor(this.auth.loggedIn ? '#1AFF6B6B' : settings.accent())
             .onClick(() => {
@@ -2009,7 +2009,7 @@ struct Index {
       .fontColor(Math.abs(this.st.defaultSpeed - v) < 0.01 ? '#241C18' : TEXT_SUB)
       .height(28)
       .layoutWeight(1)
-      .borderRadius(14)
+      .borderRadius(theme.chip())
       .backgroundColor(Math.abs(this.st.defaultSpeed - v) < 0.01 ? settings.accent() : MoColors.fill)
       .textAlign(TextAlign.Center)
       .onClick(() => {
@@ -2155,7 +2155,7 @@ struct Index {
     }
     .width('100%')
     .height('100%')
-    .padding({ left: 20, right: 20 })
+    .padding({ left: theme.pagePadding(), right: theme.pagePadding() })
     .backgroundColor('#1C1613')
   }
 
@@ -2259,7 +2259,7 @@ struct Index {
       .fontColor(Math.abs(this.st.uiScale - value) < 0.02 ? '#241C18' : TEXT_SUB)
       .height(28)
       .padding({ left: 12, right: 12 })
-      .borderRadius(14)
+      .borderRadius(theme.chip())
       .backgroundColor(Math.abs(this.st.uiScale - value) < 0.02 ? settings.accent() : MoColors.fill)
       .textAlign(TextAlign.Center)
       .onClick(() => {
@@ -2274,7 +2274,7 @@ struct Index {
       .fontColor(this.st.motionLevel === level ? '#241C18' : TEXT_SUB)
       .height(28)
       .padding({ left: 12, right: 12 })
-      .borderRadius(14)
+      .borderRadius(theme.chip())
       .backgroundColor(this.st.motionLevel === level ? settings.accent() : MoColors.fill)
       .textAlign(TextAlign.Center)
       .onClick(() => {
@@ -2308,7 +2308,7 @@ struct Index {
           .fontSize(11)
           .fontColor(settings.accent())
           .padding({ left: 10, right: 10, top: 5, bottom: 5 })
-          .borderRadius(12)
+          .borderRadius(theme.chip())
           .backgroundColor(settings.accentSoft(0.10))
           .onClick(() => {
             this.newName = '';
@@ -2391,7 +2391,7 @@ struct Index {
           .fontSize(11)
           .fontColor(settings.accent())
           .padding({ left: 10, right: 10, top: 5, bottom: 5 })
-          .borderRadius(12)
+          .borderRadius(theme.chip())
           .backgroundColor(settings.accentSoft(0.10))
           .onClick(() => {
             this.playlistId = '';
@@ -2406,7 +2406,7 @@ struct Index {
           .fontSize(11)
           .fontColor(MoColors.onAccent)
           .padding({ left: 10, right: 10, top: 5, bottom: 5 })
-          .borderRadius(12)
+          .borderRadius(theme.chip())
           .backgroundColor(settings.accent())
           .onClick(() => {
             this.playPlaylist();
@@ -2451,7 +2451,7 @@ struct Index {
             .fontSize(13)
             .height(44)
             .backgroundColor(MoColors.fillStrong)
-            .borderRadius(12)
+            .borderRadius(theme.chip())
             .caretColor(settings.accent())
             .borderWidth(1)
             .borderColor(this.focusField === 'name' ? MoColors.focusBorder(settings.accent()) : Color.Transparent)
@@ -2556,7 +2556,7 @@ struct Index {
             .width('100%')
             .textAlign(TextAlign.Center)
             .padding({ top: 10, bottom: 10 })
-            .borderRadius(12)
+            .borderRadius(theme.chip())
             .backgroundColor(settings.accentSoft(0.10))
             .onClick(() => {
               this.newName = '';
@@ -2699,7 +2699,7 @@ struct Index {
       .textAlign(TextAlign.Center)
       .height(30)
       .padding({ left: 12, right: 12 })
-      .borderRadius(15)
+      .borderRadius(theme.chip())
       .backgroundColor(this.favTab === tab ? settings.accentSoft(0.22) : MoColors.fill)
       .borderWidth(1)
       .borderColor(this.favTab === tab ? settings.accentSoft(0.36) : '#00000000')
@@ -2718,7 +2718,7 @@ struct Index {
       .textAlign(TextAlign.Center)
       .height(30)
       .padding({ left: 12, right: 12 })
-      .borderRadius(15)
+      .borderRadius(theme.chip())
       .backgroundColor(this.dlTab === tab ? settings.accentSoft(0.22) : MoColors.fill)
       .borderWidth(1)
       .borderColor(this.dlTab === tab ? settings.accentSoft(0.36) : '#00000000')
@@ -2955,7 +2955,7 @@ struct Index {
       .fontColor(this.online.tab === tab ? settings.accent() : TEXT_SUB)
       .height(28)
       .padding({ left: 14, right: 14 })
-      .borderRadius(14)
+      .borderRadius(theme.chip())
       .textAlign(TextAlign.Center)
       .backgroundColor(this.online.tab === tab ? settings.accentSoft(0.22) : MoColors.fill)
       .borderWidth(1)
@@ -3046,7 +3046,7 @@ struct Index {
           .fontSize(11)
           .fontColor(MoColors.onAccent)
           .height(32)
-          .padding({ left: 18, right: 18 })
+          .padding({ left: theme.pagePadding(), right: theme.pagePadding() })
           .borderRadius(16)
           .textAlign(TextAlign.Center)
           .backgroundColor(settings.accent())
@@ -3329,14 +3329,14 @@ struct Index {
           Image(p.coverUrl)
             .width(124)
             .height(124)
-            .borderRadius(12)
+            .borderRadius(theme.chip())
             .objectFit(ImageFit.Cover)
             .draggable(false)
         } else {
           Column()
             .width(124)
             .height(124)
-            .borderRadius(12)
+            .borderRadius(theme.chip())
             .backgroundColor(MoColors.fillStrong)
         }
         Text(this.countText(p.playCount))
@@ -3404,7 +3404,7 @@ struct Index {
     }
     .width('100%')
     .padding({ top: 8, bottom: 8, left: 4, right: 8 })
-    .borderRadius(12)
+    .borderRadius(theme.chip())
     .onClick(() => {
       if (isPlaylist) {
         netease.openPlaylist(p);
@@ -3482,7 +3482,7 @@ struct Index {
     }
     .width('100%')
     .padding({ top: 10, bottom: 10, left: 4, right: 8 })
-    .borderRadius(12)
+    .borderRadius(theme.chip())
     .backgroundColor(this.isCurrent(song) ? settings.accentSoft(0.08) : '#00000000')
     .onClick(() => {
       playback.playSong(song, queue);
@@ -3501,7 +3501,7 @@ struct Index {
           .fontSize(11)
           .fontColor(settings.accent())
           .padding({ left: 10, right: 10, top: 5, bottom: 5 })
-          .borderRadius(12)
+          .borderRadius(theme.chip())
           .backgroundColor(settings.accentSoft(0.10))
           .onClick(() => {
             netease.closeDetail();
@@ -3511,7 +3511,7 @@ struct Index {
           .fontSize(11)
           .fontColor(MoColors.onAccent)
           .padding({ left: 10, right: 10, top: 5, bottom: 5 })
-          .borderRadius(12)
+          .borderRadius(theme.chip())
           .backgroundColor(settings.accent())
           .onClick(() => {
             if (this.online.detailSongs.length > 0) {
@@ -3528,7 +3528,7 @@ struct Index {
           Image(this.online.detailCover)
             .width(84)
             .height(84)
-            .borderRadius(14)
+            .borderRadius(theme.chip())
             .objectFit(ImageFit.Cover)
             .draggable(false)
         }
@@ -3590,7 +3590,7 @@ struct Index {
       .fontColor(danger ? '#FF6B6B' : settings.accent())
       .height(26)
       .padding({ left: 12, right: 12 })
-      .borderRadius(13)
+      .borderRadius(theme.chip())
       .textAlign(TextAlign.Center)
       .backgroundColor(danger ? '#1AFF6B6B' : settings.accentSoft(0.10))
       .onClick(action)
@@ -3793,7 +3793,7 @@ struct Index {
     }
     .width('100%')
     .padding({ top: 10, bottom: 10, left: 10, right: 10 })
-    .borderRadius(14)
+    .borderRadius(theme.chip())
     .backgroundColor('#0AFFFFFF')
   }
 
@@ -3908,7 +3908,7 @@ struct Index {
       .fontColor(this.artistSt.tab === tab ? settings.accent() : TEXT_SUB)
       .height(30)
       .layoutWeight(1)
-      .borderRadius(15)
+      .borderRadius(theme.chip())
       .textAlign(TextAlign.Center)
       .backgroundColor(this.artistSt.tab === tab ? settings.accentSoft(0.22) : MoColors.fill)
       .borderWidth(1)
@@ -4126,7 +4126,7 @@ struct Index {
     }
     .width('100%')
     .padding({ top: 8, bottom: 8, left: 2, right: 6 })
-    .borderRadius(12)
+    .borderRadius(theme.chip())
     .onClick(() => {
       neteaseArtist.close();
       // 详情页在内容区，播放页不关就会把它盖住，点完还停在播放页
@@ -4159,7 +4159,7 @@ struct Index {
           .fontColor('#F5EDE8')
           .width(26)
           .height(26)
-          .borderRadius(13)
+          .borderRadius(theme.chip())
           .textAlign(TextAlign.Center)
           .backgroundColor(MoColors.scrimMid)
       }
@@ -4186,7 +4186,7 @@ struct Index {
     }
     .width('100%')
     .padding({ top: 8, bottom: 8, left: 2, right: 6 })
-    .borderRadius(12)
+    .borderRadius(theme.chip())
     .onClick(() => {
       // MV 自带音轨：先把正在播的歌停掉，两个解码器同时跑既费电又互相盖音
       if (this.player.isPlaying) {
@@ -4205,7 +4205,7 @@ struct Index {
       .fontColor(this.commentSt.sort === sort ? settings.accent() : TEXT_SUB)
       .height(28)
       .padding({ left: 16, right: 16 })
-      .borderRadius(14)
+      .borderRadius(theme.chip())
       .textAlign(TextAlign.Center)
       .backgroundColor(this.commentSt.sort === sort ? settings.accentSoft(0.22) : MoColors.fill)
       .borderWidth(1)
@@ -4306,7 +4306,7 @@ struct Index {
           Image(c.avatarUrl)
             .width(30)
             .height(30)
-            .borderRadius(15)
+            .borderRadius(theme.chip())
             .objectFit(ImageFit.Cover)
             .draggable(false)
         } else {
@@ -4317,7 +4317,7 @@ struct Index {
           }
           .width(30)
           .height(30)
-          .borderRadius(15)
+          .borderRadius(theme.chip())
           .backgroundColor(MoColors.fillStrong)
           .justifyContent(FlexAlign.Center)
         }
@@ -4371,7 +4371,7 @@ struct Index {
     }
     .width('100%')
     .padding({ top: 10, bottom: 10, left: 12, right: 12 })
-    .borderRadius(14)
+    .borderRadius(theme.chip())
     .backgroundColor('#0AFFFFFF')
   }
 
@@ -4422,7 +4422,7 @@ struct Index {
             .autoPlay(true)
             .controls(true)
             .objectFit(ImageFit.Contain)
-            .borderRadius(14)
+            .borderRadius(theme.chip())
 
           Text(this.mvSt.title)
             .fontSize(16)
@@ -4587,7 +4587,7 @@ struct Index {
       .height(46)
       .width('100%')
       .textAlign(TextAlign.Center)
-      .borderRadius(12)
+      .borderRadius(theme.chip())
       .backgroundColor(MoColors.card)
       .onClick(action)
   }
@@ -4807,7 +4807,7 @@ struct Index {
               .fontSize(11)
               .fontColor(MoColors.onAccent)
               .height(32)
-              .padding({ left: 18, right: 18 })
+              .padding({ left: theme.pagePadding(), right: theme.pagePadding() })
               .borderRadius(16)
               .textAlign(TextAlign.Center)
               .backgroundColor(settings.accent())
@@ -4873,7 +4873,7 @@ struct Index {
           .fontColor(TEXT_MAIN)
           .height(120)
           .width('100%')
-          .borderRadius(12)
+          .borderRadius(theme.chip())
           .backgroundColor(MoColors.fill)
           .caretColor(settings.accent())
           .onChange((value: string) => {
@@ -5135,7 +5135,7 @@ struct Index {
       .fontColor(this.st.onlineQuality === quality ? '#241C18' : TEXT_SUB)
       .height(30)
       .layoutWeight(1)
-      .borderRadius(15)
+      .borderRadius(theme.chip())
       .textAlign(TextAlign.Center)
       .backgroundColor(this.st.onlineQuality === quality ? settings.accent() : MoColors.fill)
       .onClick(() => {

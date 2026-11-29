@@ -73,8 +73,9 @@ export class MochiTheme {
   }
 
   /** 标签、筛选项：Clean 是全圆 */
-  chip(height: number): number {
-    return this.isClean ? height / 2 : 12;
+  /** Clean 返回一个超大值，交给系统按实际高度裁成胶囊；Material 固定 12 */
+  chip(): number {
+    return this.isClean ? 999 : 12;
   }
 
   /* 间距 */
