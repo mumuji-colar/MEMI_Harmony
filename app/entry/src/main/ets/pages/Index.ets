@@ -35,6 +35,7 @@ import { Logger } from '../common/Logger';
 import { formatTime } from '../common/Format';
 import { MochiSwitch, MochiSlider, MochiSegmented, MochiRadius, MochiSpring } from '../common/MochiUI';
 import { MochiSurface, mochiSquircle } from '../common/MochiShape';
+import { MoColors } from '../common/MochiColors';
 
 const TEXT_MAIN: string = '#F5EDE8';
 const TEXT_SUB: string = '#A0938B';
@@ -693,7 +694,7 @@ struct Index {
               .padding({ left: 12, right: 12 })
               .borderRadius(14)
               .textAlign(TextAlign.Center)
-              .backgroundColor('#14FFFFFF')
+              .backgroundColor(MoColors.fill)
           }
         }
         .onClick(() => {
@@ -1080,7 +1081,7 @@ struct Index {
             .height(42)
             .borderRadius(21)
             .textAlign(TextAlign.Center)
-            .backgroundColor('#14FFFFFF')
+            .backgroundColor(MoColors.fill)
         }
         Column({ space: 3 }) {
           Text(this.auth.loggedIn ? this.auth.nickname : '未登录')
@@ -1522,7 +1523,7 @@ struct Index {
       .layoutWeight(1)
       .borderRadius(15)
       .textAlign(TextAlign.Center)
-      .backgroundColor(this.st.sortMode === mode ? settings.accent() : '#14FFFFFF')
+      .backgroundColor(this.st.sortMode === mode ? settings.accent() : MoColors.fill)
       .onClick(() => {
         settings.setSortMode(mode);
       })
@@ -1987,7 +1988,7 @@ struct Index {
       .height(28)
       .layoutWeight(1)
       .borderRadius(14)
-      .backgroundColor(Math.abs(this.st.defaultSpeed - v) < 0.01 ? settings.accent() : '#14FFFFFF')
+      .backgroundColor(Math.abs(this.st.defaultSpeed - v) < 0.01 ? settings.accent() : MoColors.fill)
       .textAlign(TextAlign.Center)
       .onClick(() => {
         settings.setDefaultSpeed(v);
@@ -2000,7 +2001,7 @@ struct Index {
   privacyDialog() {
     // 遮罩直接用 Stack 自身底色，避免多一层空容器把卡片的点击吃掉
     Stack() {
-      MochiSurface({ radius: 30, fillColor: '#2E2521', strokeColor: '#1FFFFFFF', widthPercent: 86 }) {
+      MochiSurface({ radius: 30, fillColor: '#2E2521', strokeColor: MoColors.fillStrong, widthPercent: 86 }) {
         Column({ space: 12 }) {
           Text('隐私与数据')
             .fontSize(18)
@@ -2047,7 +2048,7 @@ struct Index {
               .layoutWeight(1)
               .textAlign(TextAlign.Center)
               .borderRadius(22)
-              .backgroundColor('#14FFFFFF')
+              .backgroundColor(MoColors.fill)
               .onClick(() => {
                 this.onPrivacyReject();
               })
@@ -2237,7 +2238,7 @@ struct Index {
       .height(28)
       .padding({ left: 12, right: 12 })
       .borderRadius(14)
-      .backgroundColor(Math.abs(this.st.uiScale - value) < 0.02 ? settings.accent() : '#14FFFFFF')
+      .backgroundColor(Math.abs(this.st.uiScale - value) < 0.02 ? settings.accent() : MoColors.fill)
       .textAlign(TextAlign.Center)
       .onClick(() => {
         settings.setUiScale(value);
@@ -2252,7 +2253,7 @@ struct Index {
       .height(28)
       .padding({ left: 12, right: 12 })
       .borderRadius(14)
-      .backgroundColor(this.st.motionLevel === level ? settings.accent() : '#14FFFFFF')
+      .backgroundColor(this.st.motionLevel === level ? settings.accent() : MoColors.fill)
       .textAlign(TextAlign.Center)
       .onClick(() => {
         settings.setMotionLevel(level);
@@ -2317,7 +2318,7 @@ struct Index {
                   .width(44)
                   .height(44)
                   .borderRadius(10)
-                  .backgroundColor('#1FFFFFFF')
+                  .backgroundColor(MoColors.fillStrong)
                 Column({ space: 4 }) {
                   Text(list.name)
                     .fontSize(14)
@@ -2416,7 +2417,7 @@ struct Index {
   @Builder
   createPlaylistDialog() {
     Column() {
-      MochiSurface({ radius: 30, fillColor: '#2E2521', strokeColor: '#1FFFFFFF', widthPercent: 80 }) {
+      MochiSurface({ radius: 30, fillColor: '#2E2521', strokeColor: MoColors.fillStrong, widthPercent: 80 }) {
         Column({ space: 14 }) {
           Text('新建歌单')
             .fontSize(15)
@@ -2427,7 +2428,7 @@ struct Index {
             .fontColor(TEXT_MAIN)
             .fontSize(13)
             .height(44)
-            .backgroundColor('#1FFFFFFF')
+            .backgroundColor(MoColors.fillStrong)
             .borderRadius(12)
             .caretColor(settings.accent())
             .onChange((value: string) => {
@@ -2437,7 +2438,7 @@ struct Index {
             Button('取消')
               .fontSize(13)
               .fontColor(TEXT_SUB)
-              .backgroundColor('#1FFFFFFF')
+              .backgroundColor(MoColors.fillStrong)
               .height(42)
               .layoutWeight(1)
               .borderRadius(21)
@@ -2473,7 +2474,7 @@ struct Index {
   @Builder
   pickerOverlay() {
     Column() {
-      MochiSurface({ radius: 30, fillColor: '#2E2521', strokeColor: '#1FFFFFFF', widthPercent: 84 }) {
+      MochiSurface({ radius: 30, fillColor: '#2E2521', strokeColor: MoColors.fillStrong, widthPercent: 84 }) {
         Column({ space: 10 }) {
           Row() {
             Text('加入歌单')
@@ -2556,7 +2557,7 @@ struct Index {
         .height(40)
         .layoutWeight(1)
         .padding({ left: 14, right: 14 })
-        .backgroundColor('#14FFFFFF')
+        .backgroundColor(MoColors.fill)
         .borderRadius(20)
         .caretColor(settings.accent())
         .onChange((value: string) => {
@@ -2607,7 +2608,7 @@ struct Index {
     .height(42)
     .justifyContent(FlexAlign.Center)
     .borderRadius(21)
-    .backgroundColor(this.libSection === section ? settings.accentSoft(0.22) : '#1FFFFFFF')
+    .backgroundColor(this.libSection === section ? settings.accentSoft(0.22) : MoColors.fillStrong)
     .borderWidth(1)
     .borderColor(this.libSection === section ? settings.accentSoft(0.36) : '#00000000')
     .onClick(() => {
@@ -2661,7 +2662,7 @@ struct Index {
       .height(30)
       .padding({ left: 12, right: 12 })
       .borderRadius(15)
-      .backgroundColor(this.favTab === tab ? settings.accentSoft(0.22) : '#14FFFFFF')
+      .backgroundColor(this.favTab === tab ? settings.accentSoft(0.22) : MoColors.fill)
       .borderWidth(1)
       .borderColor(this.favTab === tab ? settings.accentSoft(0.36) : '#00000000')
       .onClick(() => {
@@ -2680,7 +2681,7 @@ struct Index {
       .height(30)
       .padding({ left: 12, right: 12 })
       .borderRadius(15)
-      .backgroundColor(this.dlTab === tab ? settings.accentSoft(0.22) : '#14FFFFFF')
+      .backgroundColor(this.dlTab === tab ? settings.accentSoft(0.22) : MoColors.fill)
       .borderWidth(1)
       .borderColor(this.dlTab === tab ? settings.accentSoft(0.36) : '#00000000')
       .onClick(() => {
@@ -2698,7 +2699,7 @@ struct Index {
       .height(30)
       .padding({ left: 7, right: 7 })
       .borderRadius(16)
-      .backgroundColor(this.viewMode === mode ? settings.accentSoft(0.22) : '#14FFFFFF')
+      .backgroundColor(this.viewMode === mode ? settings.accentSoft(0.22) : MoColors.fill)
       .borderWidth(1)
       .borderColor(this.viewMode === mode ? settings.accentSoft(0.36) : '#00000000')
       .onClick(() => {
@@ -2723,7 +2724,7 @@ struct Index {
           .fontColor('#FF6B6B')
           .padding({ left: 10, right: 10, top: 4, bottom: 4 })
           .borderRadius(10)
-          .backgroundColor('#14FFFFFF')
+          .backgroundColor(MoColors.fill)
           .onClick(() => {
             this.confirmClearHistory();
           })
@@ -2836,7 +2837,7 @@ struct Index {
         .height(40)
         .layoutWeight(1)
         .padding({ left: 14, right: 14 })
-        .backgroundColor('#14FFFFFF')
+        .backgroundColor(MoColors.fill)
         .borderRadius(20)
         .caretColor(settings.accent())
         .onChange((value: string) => {
@@ -2855,7 +2856,7 @@ struct Index {
           .padding({ left: 12, right: 12 })
           .textAlign(TextAlign.Center)
           .borderRadius(20)
-          .backgroundColor('#14FFFFFF')
+          .backgroundColor(MoColors.fill)
           .onClick(() => {
             netease.clearSearch();
           })
@@ -2910,7 +2911,7 @@ struct Index {
       .padding({ left: 14, right: 14 })
       .borderRadius(14)
       .textAlign(TextAlign.Center)
-      .backgroundColor(this.online.tab === tab ? settings.accentSoft(0.22) : '#14FFFFFF')
+      .backgroundColor(this.online.tab === tab ? settings.accentSoft(0.22) : MoColors.fill)
       .borderWidth(1)
       .borderColor(this.online.tab === tab ? settings.accentSoft(0.36) : '#00000000')
       .onClick(() => {
@@ -3220,7 +3221,7 @@ struct Index {
             .width('100%')
             .aspectRatio(1)
             .borderRadius(10)
-            .backgroundColor('#1FFFFFFF')
+            .backgroundColor(MoColors.fillStrong)
         }
         Text(this.countText(p.playCount))
           .fontSize(9)
@@ -3270,7 +3271,7 @@ struct Index {
         .width(size)
         .height(size)
         .clipShape(mochiSquircle(size, size * 0.22))
-        .backgroundColor('#14FFFFFF')
+        .backgroundColor(MoColors.fill)
     }
   }
 
@@ -3290,7 +3291,7 @@ struct Index {
             .width(124)
             .height(124)
             .borderRadius(12)
-            .backgroundColor('#1FFFFFFF')
+            .backgroundColor(MoColors.fillStrong)
         }
         Text(this.countText(p.playCount))
           .fontSize(9)
@@ -3332,7 +3333,7 @@ struct Index {
           .width(48)
           .height(48)
           .borderRadius(10)
-          .backgroundColor('#1FFFFFFF')
+          .backgroundColor(MoColors.fillStrong)
       }
       Column({ space: 4 }) {
         Text(p.name)
@@ -3392,7 +3393,7 @@ struct Index {
         .width(44)
         .height(44)
         .borderRadius(9)
-        .backgroundColor('#14FFFFFF')
+        .backgroundColor(MoColors.fill)
         .justifyContent(FlexAlign.Center)
       }
 
@@ -3662,7 +3663,7 @@ struct Index {
           .width(44)
           .height(44)
           .borderRadius(9)
-          .backgroundColor('#14FFFFFF')
+          .backgroundColor(MoColors.fill)
           .justifyContent(FlexAlign.Center)
         }
 
@@ -3701,7 +3702,7 @@ struct Index {
             .layoutWeight(1)
             .height(4)
             .color(settings.accent())
-            .backgroundColor('#1FFFFFFF')
+            .backgroundColor(MoColors.fillStrong)
           Text(`${Math.round(t.progress() * 100)}%`)
             .fontSize(9)
             .fontColor(TEXT_SUB)
@@ -3863,7 +3864,7 @@ struct Index {
       .layoutWeight(1)
       .borderRadius(15)
       .textAlign(TextAlign.Center)
-      .backgroundColor(this.artistSt.tab === tab ? settings.accentSoft(0.22) : '#14FFFFFF')
+      .backgroundColor(this.artistSt.tab === tab ? settings.accentSoft(0.22) : MoColors.fill)
       .borderWidth(1)
       .borderColor(this.artistSt.tab === tab ? settings.accentSoft(0.36) : '#00000000')
       .onClick(() => {
@@ -3918,7 +3919,7 @@ struct Index {
                 .width(72)
                 .height(72)
                 .borderRadius(36)
-                .backgroundColor('#1FFFFFFF')
+                .backgroundColor(MoColors.fillStrong)
                 .justifyContent(FlexAlign.Center)
               }
               Column({ space: 5 }) {
@@ -4056,7 +4057,7 @@ struct Index {
           .width(52)
           .height(52)
           .borderRadius(10)
-          .backgroundColor('#1FFFFFFF')
+          .backgroundColor(MoColors.fillStrong)
       }
       Column({ space: 4 }) {
         Text(p.name)
@@ -4105,7 +4106,7 @@ struct Index {
             .width(108)
             .height(62)
             .borderRadius(9)
-            .backgroundColor('#1FFFFFFF')
+            .backgroundColor(MoColors.fillStrong)
         }
         Text('▶')
           .fontSize(14)
@@ -4160,7 +4161,7 @@ struct Index {
       .padding({ left: 16, right: 16 })
       .borderRadius(14)
       .textAlign(TextAlign.Center)
-      .backgroundColor(this.commentSt.sort === sort ? settings.accentSoft(0.22) : '#14FFFFFF')
+      .backgroundColor(this.commentSt.sort === sort ? settings.accentSoft(0.22) : MoColors.fill)
       .borderWidth(1)
       .borderColor(this.commentSt.sort === sort ? settings.accentSoft(0.36) : '#00000000')
       .onClick(() => {
@@ -4271,7 +4272,7 @@ struct Index {
           .width(30)
           .height(30)
           .borderRadius(15)
-          .backgroundColor('#1FFFFFFF')
+          .backgroundColor(MoColors.fillStrong)
           .justifyContent(FlexAlign.Center)
         }
         Column({ space: 2 }) {
@@ -4314,7 +4315,7 @@ struct Index {
           .width('100%')
           .padding(8)
           .borderRadius(8)
-          .backgroundColor('#0DFFFFFF')
+          .backgroundColor(MoColors.card)
       }
 
       Text(this.commentDate(c.timeMs))
@@ -4541,7 +4542,7 @@ struct Index {
       .width('100%')
       .textAlign(TextAlign.Center)
       .borderRadius(12)
-      .backgroundColor('#0DFFFFFF')
+      .backgroundColor(MoColors.card)
       .onClick(action)
   }
 
@@ -4633,7 +4634,7 @@ struct Index {
                     .width(72)
                     .height(72)
                     .borderRadius(36)
-                    .backgroundColor('#1FFFFFFF')
+                    .backgroundColor(MoColors.fillStrong)
                 }
                 Text(this.auth.nickname)
                   .fontSize(16)
@@ -4720,7 +4721,7 @@ struct Index {
       .layoutWeight(1)
       .borderRadius(16)
       .textAlign(TextAlign.Center)
-      .backgroundColor(this.loginTab === tab ? settings.accent() : '#14FFFFFF')
+      .backgroundColor(this.loginTab === tab ? settings.accent() : MoColors.fill)
       .onClick(() => {
         this.loginTab = tab;
         this.auth.message = '';
@@ -4827,7 +4828,7 @@ struct Index {
           .height(120)
           .width('100%')
           .borderRadius(12)
-          .backgroundColor('#14FFFFFF')
+          .backgroundColor(MoColors.fill)
           .caretColor(settings.accent())
           .onChange((value: string) => {
             this.auth.cookieDraft = value;
@@ -4841,7 +4842,7 @@ struct Index {
             .layoutWeight(1)
             .borderRadius(17)
             .textAlign(TextAlign.Center)
-            .backgroundColor('#14FFFFFF')
+            .backgroundColor(MoColors.fill)
             .onClick(() => {
               this.pasteCookie();
             })
@@ -5090,7 +5091,7 @@ struct Index {
       .layoutWeight(1)
       .borderRadius(15)
       .textAlign(TextAlign.Center)
-      .backgroundColor(this.st.onlineQuality === quality ? settings.accent() : '#14FFFFFF')
+      .backgroundColor(this.st.onlineQuality === quality ? settings.accent() : MoColors.fill)
       .onClick(() => {
         settings.setOnlineQuality(quality);
         netease.clearUrlCache();
@@ -5369,7 +5370,7 @@ struct Index {
             .width(48)
             .height(48)
             .borderRadius(10)
-            .backgroundColor('#14FFFFFF')
+            .backgroundColor(MoColors.fill)
         }
       }
       .width(48)
@@ -5449,7 +5450,7 @@ struct Index {
           .width(84)
           .height(84)
           .borderRadius(this.viewMode === 1 ? 12 : 42)
-          .backgroundColor('#1FFFFFFF')
+          .backgroundColor(MoColors.fillStrong)
           .justifyContent(FlexAlign.Center)
         }
       }
@@ -5595,7 +5596,7 @@ struct Index {
           .width(settings.ui(44))
           .height(settings.ui(44))
           .borderRadius(9)
-          .backgroundColor('#14FFFFFF')
+          .backgroundColor(MoColors.fill)
           .justifyContent(FlexAlign.Center)
         }
       }
@@ -5661,7 +5662,7 @@ struct Index {
     MochiSurface({
       radius: 20,
       fillColor: this.chromeBg(),
-      strokeColor: '#1FFFFFFF',
+      strokeColor: MoColors.fillStrong,
       backdrop: this.st.chromeGlass / 100 * 30
     }) {
       Row({ space: 12 }) {
@@ -5687,7 +5688,7 @@ struct Index {
             .width(46)
             .height(46)
             .borderRadius(10)
-            .backgroundColor('#1FFFFFFF')
+            .backgroundColor(MoColors.fillStrong)
         }
       }
       .width(46)
@@ -5921,7 +5922,7 @@ struct Index {
               Column()
                 .width('100%')
                 .height('100%')
-                .backgroundColor('#1FFFFFFF')
+                .backgroundColor(MoColors.fillStrong)
             }
           }
           .width(34)
@@ -6681,7 +6682,7 @@ struct Index {
             .aspectRatio(1)
             .borderRadius(16)
             .clip(true)
-            .backgroundColor('#1FFFFFFF')
+            .backgroundColor(MoColors.fillStrong)
             .shadow({ radius: 30, color: '#73000000', offsetX: 0, offsetY: 14 })
 
             Column({ space: 4 }) {
@@ -6999,7 +7000,7 @@ struct Index {
         .constraintSize({ maxWidth: this.narrowCover })
         .borderRadius(14)
         .clip(true)
-        .backgroundColor('#1FFFFFFF')
+        .backgroundColor(MoColors.fillStrong)
         .shadow({ radius: 30, color: '#73000000', offsetX: 0, offsetY: 14 })
         .margin({ top: 10 })
 

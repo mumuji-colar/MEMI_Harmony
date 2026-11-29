@@ -88,9 +88,12 @@ export class MoColors {
   }
 
   /** 输入框/开关底槽：onSurface 6%（Clean） */
-  static fill: string {
+  static get fill(): string {
     return withAlpha(MoColors.onSurface, 0.06);
   }
+
+  /** 稍强的填充：chip、次级按钮底（onSurface 12%） */
+  static readonly fillStrong: string = '#1FFFFFFF';
 
   /** 输入框聚焦边框：primary 50% */
   static focusBorder(accent: string): string {
@@ -98,17 +101,17 @@ export class MoColors {
   }
 
   /** 分割线：onSurface 6% */
-  static hairline: string {
+  static get hairline(): string {
     return withAlpha(MoColors.onSurface, 0.06);
   }
 
   /** 卡片：深色下比底亮一档，半透明压住背景 */
-  static card: string {
+  static get card(): string {
     return withAlpha(MoColors.onSurface, 0.05);
   }
 
   /** 封面占位 */
-  static coverPlaceholder: string {
+  static get coverPlaceholder(): string {
     return withAlpha(MoColors.onSurface, 0.08);
   }
 }
