@@ -36,6 +36,7 @@ import { formatTime } from '../common/Format';
 import { MochiSwitch, MochiSlider, MochiSegmented, MochiRadius, MochiSpring } from '../common/MochiUI';
 import { MochiSurface, mochiSquircle } from '../common/MochiShape';
 import { MoColors } from '../common/MochiColors';
+import { theme, MochiUiStyle } from '../common/MochiTheme';
 
 const TEXT_MAIN: string = '#F5EDE8';
 const TEXT_SUB: string = '#A0938B';
@@ -1013,7 +1014,7 @@ struct Index {
       this.settingsAccountCard()
 
       this.settingsSectionIntro('个性化', '主题、播放与歌词都按你的习惯来')
-      MochiSurface({ radius: 20 }) {
+      MochiSurface({ radius: theme.card() }) {
         Column() {
         this.settingsNavRow('色', '外观与主题', this.appearanceSummary(), 'appearance')
         this.settingsDivider()
@@ -1025,7 +1026,7 @@ struct Index {
       }
 
       this.settingsSectionIntro('内容与账号', '曲库、离线下载和网易云')
-      MochiSurface({ radius: 20 }) {
+      MochiSurface({ radius: theme.card() }) {
         Column() {
         this.settingsNavRow('库', '曲库与下载', this.librarySummary(), 'library')
         this.settingsDivider()
@@ -1035,7 +1036,7 @@ struct Index {
       }
 
       this.settingsSectionIntro('数据', '听歌统计、存储占用与备份')
-      MochiSurface({ radius: 20 }) {
+      MochiSurface({ radius: theme.card() }) {
         Column() {
         this.settingsNavRow('统', '听歌统计', '播放次数、收听时长与最常听', 'stats')
         this.settingsDivider()
@@ -1047,7 +1048,7 @@ struct Index {
       }
 
       this.settingsSectionIntro('关于', '版本与本地统计')
-      MochiSurface({ radius: 20 }) {
+      MochiSurface({ radius: theme.card() }) {
         Column() {
           this.settingsNavRow('i', '关于 MEMI 輕音', `${this.appVer} · 曲库 ${this.lib.songs.length} 首`, 'about')
         }
@@ -1066,7 +1067,7 @@ struct Index {
 
   @Builder
   settingsAccountCard() {
-    MochiSurface({ radius: 20 }) {
+    MochiSurface({ radius: theme.card() }) {
       Row({ space: 12 }) {
         if (this.auth.loggedIn && this.auth.avatarUrl.length > 0) {
           Image(this.auth.avatarUrl)
@@ -1213,7 +1214,7 @@ struct Index {
   settingsDivider() {
     Divider()
       .strokeWidth(0.6)
-      .color('#12FFFFFF')
+      .color(theme.hairline())
       .margin({ left: 56, right: 14 })
   }
 
@@ -1222,7 +1223,7 @@ struct Index {
   settingsDividerPlain() {
     Divider()
       .strokeWidth(0.6)
-      .color('#12FFFFFF')
+      .color(theme.hairline())
       .margin({ left: 14, right: 14 })
   }
 
@@ -1302,6 +1303,25 @@ struct Index {
   @Builder
   settingsAppearancePage() {
     Column({ space: 2 }) {
+      this.settingsSectionIntro('界面风格', 'Clean 更圆、更松弛；Material 更紧凑、直角感更强')
+      MochiSurface({ radius: theme.card() }) {
+        Column({ space: 10 }) {
+          Text('风格')
+            .fontSize(14)
+            .fontColor(TEXT_MAIN)
+            .width('100%')
+          MochiSegmented({
+            items: ['Material', 'Clean'],
+            index: this.st.uiStyle === MochiUiStyle.Material ? 0 : 1,
+            onSelect: (i: number) => {
+              settings.setUiStyle(i);
+            }
+          })
+        }
+        .width('100%')
+        .padding({ top: 12, bottom: 12, left: 14, right: 14 })
+      }
+
       this.settingsSectionIntro('主题色', '换一套主色，列表、按钮与歌词高亮都会跟着变')
       Row({ space: 12 }) {
         ForEach(ACCENTS, (item: AccentPreset, i: number) => {
@@ -1336,7 +1356,7 @@ struct Index {
       .padding({ top: 4, bottom: 14, left: 6, right: 6 })
 
       this.settingsSectionIntro('显示', '低端机可以关掉毛玻璃与缩略图')
-      MochiSurface({ radius: 20 }) {
+      MochiSurface({ radius: theme.card() }) {
         Column() {
         this.settingsToggleRow('毛玻璃效果', '关闭后更省电，低端机更流畅', this.st.blur, (on: boolean) => {
           settings.setBlur(on);
@@ -1352,7 +1372,7 @@ struct Index {
       }
 
       this.settingsSectionIntro('界面与动效', '缩放影响列表行高与歌词基准字号，不会改左右边距')
-      MochiSurface({ radius: 20 }) {
+      MochiSurface({ radius: theme.card() }) {
         Column() {
           Column({ space: 10 }) {
             Text('界面缩放')
@@ -1409,7 +1429,7 @@ struct Index {
   settingsPlaybackPage() {
     Column({ space: 2 }) {
       this.settingsSectionIntro('播放行为', '恢复上次进度与启动方式')
-      MochiSurface({ radius: 20 }) {
+      MochiSurface({ radius: theme.card() }) {
         Column() {
         this.settingsToggleRow('记住播放进度', '下次打开从上次听到的位置继续', this.st.rememberProgress,
           (on: boolean) => {
@@ -1425,7 +1445,7 @@ struct Index {
       }
 
       this.settingsSectionIntro('音源兜底（实验）', '网易云完全拿不到地址时的备用方案')
-      MochiSurface({ radius: 20 }) {
+      MochiSurface({ radius: theme.card() }) {
         Column() {
         this.settingsToggleRow('自动换源（B 站）',
           '实验功能：按歌名、歌手与时长去 B 站找同名音频，可能配到翻唱或现场版，默认关闭',
@@ -1437,7 +1457,7 @@ struct Index {
       }
 
       this.settingsSectionIntro('默认倍速', '只影响启动时的初始值，播放页随时可改')
-      MochiSurface({ radius: 20 }) {
+      MochiSurface({ radius: theme.card() }) {
         Column({ space: 10 }) {
           MochiSegmented({
             items: ['0.5x', '1x', '1.25x', '1.5x', '2x'],
@@ -1467,7 +1487,7 @@ struct Index {
   settingsLyricsPage() {
     Column({ space: 2 }) {
       this.settingsSectionIntro('歌词排版', '正文字号、翻译字号与译文开关')
-      MochiSurface({ radius: 20 }) {
+      MochiSurface({ radius: theme.card() }) {
         Column() {
         this.lyricBodySlider()
 
@@ -1484,7 +1504,7 @@ struct Index {
       }
 
       this.settingsSectionIntro('外部歌词', '同名 .lrc / .yrc / .ttml 与手动导入')
-      MochiSurface({ radius: 20 }) {
+      MochiSurface({ radius: theme.card() }) {
         Column() {
         this.settingsToggleRow('外部歌词优先', '关闭后先读音频内嵌标签，再退回同名歌词文件',
           this.st.externalLyricFirst, (on: boolean) => {
@@ -1535,7 +1555,7 @@ struct Index {
   settingsLibraryPage() {
     Column({ space: 2 }) {
       this.settingsSectionIntro('曲库', '排序方式与导入过滤')
-      MochiSurface({ radius: 20 }) {
+      MochiSurface({ radius: theme.card() }) {
         Column() {
           Row({ space: 6 }) {
             Text('默认排序')
@@ -1559,7 +1579,7 @@ struct Index {
       }
 
       this.settingsSectionIntro('存储与下载', '离线文件保存在应用沙箱')
-      MochiSurface({ radius: 20 }) {
+      MochiSurface({ radius: theme.card() }) {
         Column() {
           Row({ space: 12 }) {
             Text('下')
@@ -1611,7 +1631,7 @@ struct Index {
   settingsOnlinePage() {
     Column({ space: 2 }) {
       this.settingsSectionIntro('账号', '登录后可播放会员曲目、解锁更高音质')
-      MochiSurface({ radius: 20 }) {
+      MochiSurface({ radius: theme.card() }) {
         Row({ space: 12 }) {
           if (this.auth.loggedIn && this.auth.avatarUrl.length > 0) {
             Image(this.auth.avatarUrl)
@@ -1665,7 +1685,7 @@ struct Index {
       }
 
       this.settingsSectionIntro('音质', '实际码率由账号权限决定')
-      MochiSurface({ radius: 20 }) {
+      MochiSurface({ radius: theme.card() }) {
         Column({ space: 8 }) {
           Row() {
             Text('在线音质')
@@ -1723,7 +1743,7 @@ struct Index {
   settingsAboutPage() {
     Column({ space: 2 }) {
       this.settingsSectionIntro('关于', 'MEMI 輕音 · 本地优先的音乐播放器')
-      MochiSurface({ radius: 20 }) {
+      MochiSurface({ radius: theme.card() }) {
         Column() {
           this.settingsInfoRow('版本', `${this.appVer} · 鸿蒙原生`)
           this.settingsDividerPlain()
@@ -1737,7 +1757,7 @@ struct Index {
         .padding({ left: 14, right: 14, top: 6, bottom: 6 })
       }
 
-      MochiSurface({ radius: 20 }) {
+      MochiSurface({ radius: theme.card() }) {
         Column() {
         this.settingsNavRow('私', '隐私政策', '看我们处理哪些数据、存在哪里', 'privacy')
         }
@@ -1761,7 +1781,7 @@ struct Index {
   settingsStoragePage() {
     Column({ space: 2 }) {
       this.settingsSectionIntro('占用', '只统计应用沙箱，用户目录里的音频不计入')
-      MochiSurface({ radius: 20 }) {
+      MochiSurface({ radius: theme.card() }) {
         Column() {
         this.settingsInfoRow('下载的歌曲', formatBytes(this.storageState.downloads))
         this.settingsDividerPlain()
@@ -1777,7 +1797,7 @@ struct Index {
       }
 
       this.settingsSectionIntro('操作', '缓存可以随时清，歌曲和歌词不会动')
-      MochiSurface({ radius: 20 }) {
+      MochiSurface({ radius: theme.card() }) {
         Column() {
           this.settingsActionRow('重新统计', this.storageState.scanning ? '正在统计…' : '点一下刷新上面的数字',
             false, () => {
@@ -1808,7 +1828,7 @@ struct Index {
   settingsBackupPage() {
     Column({ space: 2 }) {
       this.settingsSectionIntro('导出', '设置、自建歌单、收藏写成一份 JSON')
-      MochiSurface({ radius: 20 }) {
+      MochiSurface({ radius: theme.card() }) {
         Column() {
         this.settingsActionRow('导出备份文件',
           this.backupBusy ? '正在处理…' : '自己选保存位置，文件名带日期', false, () => {
@@ -1819,7 +1839,7 @@ struct Index {
       }
 
       this.settingsSectionIntro('恢复', '同 id 的歌单会被覆盖，收藏按路径累加')
-      MochiSurface({ radius: 20 }) {
+      MochiSurface({ radius: theme.card() }) {
         Column() {
         this.settingsActionRow('从备份文件恢复',
           this.backupBusy ? '正在处理…' : '选择之前导出的 .json', false, () => {
@@ -2003,7 +2023,7 @@ struct Index {
   privacyDialog() {
     // 遮罩直接用 Stack 自身底色，避免多一层空容器把卡片的点击吃掉
     Stack() {
-      MochiSurface({ radius: 30, fillColor: MoColors.dialogSurface, strokeColor: MoColors.fillStrong, widthPercent: 86 }) {
+      MochiSurface({ radius: theme.dialog(), fillColor: MoColors.dialogSurface, strokeColor: MoColors.fillStrong, widthPercent: 86 }) {
         Column({ space: 12 }) {
           Text('隐私与数据')
             .fontSize(18)
@@ -2419,7 +2439,7 @@ struct Index {
   @Builder
   createPlaylistDialog() {
     Column() {
-      MochiSurface({ radius: 30, fillColor: MoColors.dialogSurface, strokeColor: MoColors.fillStrong, widthPercent: 80 }) {
+      MochiSurface({ radius: theme.dialog(), fillColor: MoColors.dialogSurface, strokeColor: MoColors.fillStrong, widthPercent: 80 }) {
         Column({ space: 14 }) {
           Text('新建歌单')
             .fontSize(15)
@@ -2484,7 +2504,7 @@ struct Index {
   @Builder
   pickerOverlay() {
     Column() {
-      MochiSurface({ radius: 30, fillColor: MoColors.dialogSurface, strokeColor: MoColors.fillStrong, widthPercent: 84 }) {
+      MochiSurface({ radius: theme.dialog(), fillColor: MoColors.dialogSurface, strokeColor: MoColors.fillStrong, widthPercent: 84 }) {
         Column({ space: 10 }) {
           Row() {
             Text('加入歌单')
@@ -2774,7 +2794,7 @@ struct Index {
         }
         .width('100%')
 
-        MochiSurface({ radius: 16 }) {
+        MochiSurface({ radius: theme.card() }) {
           Column({ space: 10 }) {
             Text('最近 7 天')
               .fontSize(11)
@@ -2804,7 +2824,7 @@ struct Index {
           .padding(14)
         }
 
-        MochiSurface({ radius: 16 }) {
+        MochiSurface({ radius: theme.card() }) {
           Column({ space: 2 }) {
             Row() {
               Text('最常听')
@@ -3579,7 +3599,7 @@ struct Index {
   @Builder
   downloadView() {
     Column({ space: 10 }) {
-      MochiSurface({ radius: 16 }) {
+      MochiSurface({ radius: theme.card() }) {
         Row({ space: 10 }) {
           Column({ space: 3 }) {
             Text(`已下载 ${this.dl.doneSongs.length} 首`)
@@ -4646,7 +4666,7 @@ struct Index {
         Column({ space: 14 }) {
           if (this.auth.loggedIn) {
             // 已登录
-            MochiSurface({ radius: 20 }) {
+            MochiSurface({ radius: theme.card() }) {
               Column({ space: 12 }) {
                 if (this.auth.avatarUrl.length > 0) {
                   Image(this.auth.avatarUrl)
@@ -4762,7 +4782,7 @@ struct Index {
 
   @Builder
   qrPanel() {
-    MochiSurface({ radius: 20 }) {
+    MochiSurface({ radius: theme.card() }) {
       Column({ space: 14 }) {
         if (this.auth.qrPhase === QrPhase.LOADING) {
           Column({ space: 10 }) {
@@ -4841,7 +4861,7 @@ struct Index {
 
   @Builder
   cookiePanel() {
-    MochiSurface({ radius: 20 }) {
+    MochiSurface({ radius: theme.card() }) {
       Column({ space: 12 }) {
         Text('从浏览器或抓包工具里复制 music.163.com 的 Cookie')
           .fontSize(11)
@@ -5226,7 +5246,7 @@ struct Index {
   metricCard(label: string, value: string) {
     // 小块要按 layoutWeight 分宽，MochiSurface 自身固定整宽，所以外面包一层 Row
     Row() {
-      MochiSurface({ radius: 16 }) {
+      MochiSurface({ radius: theme.card() }) {
         Column({ space: 6 }) {
           Text(value)
             .fontSize(20)

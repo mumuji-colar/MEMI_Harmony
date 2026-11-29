@@ -1,0 +1,105 @@
+import { withAlpha } from './MochiColors';
+import { MoColors } from './MochiColors';
+
+/**
+ * 风格切换：Material / Clean。
+ *
+ * ArkTS 没有 Compose 的 CompositionLocal，这里用一个全局单例 + @Trace，
+ * 页面在 build 里读 theme.xxx() 就会自动重建。
+ */
+
+export enum MochiUiStyle {
+  Material = 0,
+  Clean = 1
+}
+
+@ObservedV2
+export class MochiStyleState {
+  @Trace style: number = MochiUiStyle.Clean;
+}
+
+export class MochiTheme {
+  private state: MochiStyleState;
+
+  constructor(state: MochiStyleState) {
+    this.state = state;
+  }
+
+  get isClean(): boolean {
+    return this.state.style === MochiUiStyle.Clean;
+  }
+
+  setStyle(v: number): void {
+    this.state.style = v === MochiUiStyle.Material ? MochiUiStyle.Material : MochiUiStyle.Clean;
+  }
+
+  /* 形状：Clean 更圆、Material 更紧凑 */
+  card(): number {
+    return this.isClean ? 20 : 16;
+  }
+
+  group(): number {
+    return this.isClean ? 22 : 24;
+  }
+
+  dialog(): number {
+    return this.isClean ? 30 : 28;
+  }
+
+  sheet(): number {
+    return this.isClean ? 30 : 28;
+  }
+
+  menu(): number {
+    return this.isClean ? 18 : 16;
+  }
+
+  miniPlayer(): number {
+    return this.isClean ? 22 : 24;
+  }
+
+  /** 封面永远是连续圆角，只是半径不同 */
+  coverSmall(): number {
+    return 10;
+  }
+
+  coverLarge(): number {
+    return this.isClean ? 18 : 16;
+  }
+
+  /** 按钮、图标按钮：Clean 是全圆 */
+  control(size: number): number {
+    return this.isClean ? size / 2 : 16;
+  }
+
+  /** 标签、筛选项：Clean 是全圆 */
+  chip(height: number): number {
+    return this.isClean ? height / 2 : 12;
+  }
+
+  /* 间距 */
+  pagePadding(): number {
+    return this.isClean ? 20 : 16;
+  }
+
+  sectionSpacing(): number {
+    return this.isClean ? 28 : 20;
+  }
+
+  /* 分割线：Material 不画 */
+  hairlineAlpha(): number {
+    return this.isClean ? 0.06 : 0;
+  }
+
+  hairline(): string {
+    return withAlpha(MoColors.onSurface, this.hairlineAlpha());
+  }
+
+  /** 按压是否缩放 */
+  pressScale(): boolean {
+    return this.isClean;
+  }
+}
+
+export const mochiStyle = new MochiStyleState();
+export const theme = new MochiTheme(mochiStyle);

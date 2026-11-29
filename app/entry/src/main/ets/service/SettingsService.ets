@@ -1,4 +1,5 @@
 import { preferences } from '@kit.ArkData';
+import { theme, MochiUiStyle } from '../common/MochiTheme';
 import { common } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { Logger } from '../common/Logger';
@@ -50,6 +51,7 @@ interface SettingsRecord {
   motionLevel?: number;
   /** 界面缩放 0.9 / 1.0 / 1.1 */
   uiScale?: number;
+  uiStyle?: number;
   /** 同名外挂歌词优先于内嵌标签 */
   externalLyricFirst?: boolean;
   /** 网易云拿不到地址时去 B 站找同名音源 */
@@ -92,6 +94,8 @@ export class SettingsState {
   @Trace motionLevel: number = 0;
   /** 界面缩放：0.9 紧凑 / 1.0 标准 / 1.1 宽松，影响列表行与歌词基准字号 */
   @Trace uiScale: number = 1.0;
+  /** 0 = Material，1 = Clean */
+  @Trace uiStyle: number = MochiUiStyle.Clean;
   /** 同名外挂 .lrc/.yrc/.ttml 优先，否则先读音频内嵌标签 */
   @Trace externalLyricFirst: boolean = true;
   /**
@@ -138,6 +142,8 @@ export class SettingsService {
       this.state.motionLevel = typeof rec.motionLevel === 'number'
         ? Math.max(0, Math.min(2, Math.floor(rec.motionLevel))) : 0;
       this.state.uiScale = this.clampUi(rec.uiScale);
+    this.state.uiStyle = rec.uiStyle === MochiUiStyle.Material ? MochiUiStyle.Material : MochiUiStyle.Clean;
+    theme.setStyle(this.state.uiStyle);
       this.state.externalLyricFirst = rec.externalLyricFirst !== false;
       this.state.autoSource = rec.autoSource === true;
       Logger.i(`设置已恢复 主题=${ACCENTS[this.state.accentIndex].name} 毛玻璃=${this.state.blur}`);
@@ -303,6 +309,12 @@ export class SettingsService {
     await this.save();
   }
 
+  async setUiStyle(v: number): Promise<void> {
+    this.state.uiStyle = v === MochiUiStyle.Material ? MochiUiStyle.Material : MochiUiStyle.Clean;
+    theme.setStyle(this.state.uiStyle);
+    await this.save();
+  }
+
   async setUiScale(v: number): Promise<void> {
     this.state.uiScale = this.clampUi(v);
     await this.save();
@@ -337,6 +349,7 @@ export class SettingsService {
       onlineQuality: this.state.onlineQuality,
       motionLevel: this.state.motionLevel,
       uiScale: this.state.uiScale,
+      uiStyle: this.state.uiStyle,
       externalLyricFirst: this.state.externalLyricFirst,
       autoSource: this.state.autoSource
     };
@@ -370,6 +383,8 @@ export class SettingsService {
       this.state.motionLevel = typeof rec.motionLevel === 'number'
         ? Math.max(0, Math.min(2, Math.floor(rec.motionLevel))) : 0;
       this.state.uiScale = this.clampUi(rec.uiScale);
+    this.state.uiStyle = rec.uiStyle === MochiUiStyle.Material ? MochiUiStyle.Material : MochiUiStyle.Clean;
+    theme.setStyle(this.state.uiStyle);
       this.state.externalLyricFirst = rec.externalLyricFirst !== false;
       this.state.autoSource = rec.autoSource === true;
       await this.save();
@@ -468,6 +483,7 @@ export class SettingsService {
       onlineQuality: this.state.onlineQuality,
       motionLevel: this.state.motionLevel,
       uiScale: this.state.uiScale,
+      uiStyle: this.state.uiStyle,
       externalLyricFirst: this.state.externalLyricFirst,
       autoSource: this.state.autoSource
     };
